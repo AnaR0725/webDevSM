@@ -1,0 +1,33 @@
+body {
+    background-color: ivory;
+}
+
+h1 {
+    color: black;
+    width: 100%;
+    text-align: center;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-content: center;
+    height: 150px;
+}
+
+.form .user {
+    text-align: center;
+    font-size: x-large;
+}
+
+.form .pass {
+    text-align: center;
+    font-size: x-large;
+}
+
+.form button {
+    align-self: center;
+    font-size: large;
+    width: 200px;
+}

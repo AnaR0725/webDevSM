@@ -5,20 +5,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Sign In</title>
-    <link rel="stylesheet" href="studentSI_script.css">
+    <link rel="stylesheet" href="signIn.css">
 </head>
 
 <body>
     <h1>Students Sign In</h1>
-    <form action="next.html">
-        <label for="user">Enter your username:</label>
-        <input id="user" type="text" placeholder="username" name="username">
-        <br>
-        <label for="pass">Enter your password:</label>
-        <input id="pass" type="password" placeholder="password" name="password">
-        <br>
+    <hr>
+    <form class="form" action="next.html">
+        <div class="user">
+            <label for="user">Enter your username:</label>
+            <input id="user" type="text" placeholder="username" name="username" required>
+        </div>
+        <div class="pass">
+            <label for="pass">Enter your password:</label>
+            <input id="pass" type="password" placeholder="password" name="password" required>
+        </div>
         <button type="submit">Submit</button>
     </form>
+    <hr>
 
 </body>
 
