@@ -8,29 +8,29 @@
     <link rel="stylesheet" href="signIn.css">
 </head>
 
-<body>
+<body id="adSI" onload="pract()">
     <h1>Admin Sign In</h1>
     <hr>
-    <form class="form">
+    <form class="form" autocomplete="on">
         <div class="user">
             <label for="user">Enter your username:</label>
-            <input id="user" type="text" placeholder="username" name="username" required>
+            <input autocomplete="on" id="user" type="text" placeholder="username" name="username" required>
         </div>
         <div class="pass">
             <label for="pass">Enter your password:</label>
-            <input id="pass" type="password" placeholder="password" name="password" required>
+            <input autocomplete="off" id="pass" type="password" placeholder="password" name="password" required>
         </div>
         <button type="button" onclick="passcodeprotect()">Submit</button>
     </form>
     <p id="message"></p>
 
 
-    <form action="schoolManager.html">
-        <button type="button">&#8592 Back</button>
+    <form action="schoolManager.html" autocomplete="on">
+        <button type="submit">&#8592 Back</button>
     </form>
     <hr>
 
-    <script src="adminpass.js"></script>
+    <script src="adSI.js"></script>
 </body>
 
 </html>
