@@ -1,0 +1,94 @@
+form {
+    background-color: white;
+}
+
+input[type=radio] {
+    display: none;
+    margin: 10px;
+}
+
+input[type=radio]+label {
+    display: inline-block;
+    margin: -2px;
+    padding: 4px 12px;
+}
+
+input[type=radio]:checked+label {
+    background-image: none;
+}
+
+#reed {
+    width: 100px;
+    height: 100px;
+    background-color: rgb(201, 39, 39);
+}
+
+input[type=radio]:checked+#reed {
+    display: flex;
+    width: 100px;
+    height: 100px;
+    border-style: solid;
+}
+
+#yeellow {
+    width: 100px;
+    height: 100px;
+    background-color: orange;
+}
+
+input[type=radio]:checked+#yeellow {
+    display: flex;
+    width: 100px;
+    height: 100px;
+    border-style: solid;
+}
+
+#grreen {
+    width: 100px;
+    height: 100px;
+    background-color: olivedrab;
+}
+
+input[type=radio]:checked+#grreen {
+    display: flex;
+    width: 100px;
+    height: 100px;
+    border-style: solid;
+}
+
+#bllue {
+    width: 100px;
+    height: 100px;
+    background-color: midnightblue;
+}
+
+input[type=radio]:checked+#bllue {
+    display: flex;
+    width: 100px;
+    height: 100px;
+    border-style: solid;
+}
+
+#reed2 {
+    width: 100px;
+    height: 100px;
+    background-color: rgb(201, 39, 39);
+}
+
+#yeellow2 {
+    width: 100px;
+    height: 100px;
+    background-color: orange;
+}
+
+#grreen2 {
+    width: 100px;
+    height: 100px;
+    background-color: olivedrab;
+}
+
+#bllue2 {
+    width: 100px;
+    height: 100px;
+    background-color: midnightblue;
+}

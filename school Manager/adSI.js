@@ -24,7 +24,8 @@ function passcodeprotect() {
     const userin = document.getElementById("user").value;
     const message = document.getElementById('message');
     if (userin === username && passcode === passin) {
-        document.open("adminInfo.html")
+        window.location = "adminInfo.html";
+        console.log("still here");
     }
     else if (passcode === passin && userin !== username) {
         message.textContent = 'Username incorrect';
