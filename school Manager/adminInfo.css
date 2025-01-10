@@ -2,6 +2,12 @@ form {
     background-color: white;
 }
 
+img {
+    display: flex;
+    width: 100px;
+    height: 100px;
+}
+
 input[type=radio] {
     display: none;
     margin: 10px;
@@ -15,6 +21,26 @@ input[type=radio]+label {
 
 input[type=radio]:checked+label {
     background-image: none;
+}
+
+#tree {
+    display: flex;
+}
+
+#bird {
+    display: flex;
+}
+
+#paw {
+    display: flex;
+}
+
+#flower {
+    display: flex;
+}
+
+#star {
+    display: flex;
 }
 
 #reed {
@@ -33,7 +59,7 @@ input[type=radio]:checked+#reed {
 #yeellow {
     width: 100px;
     height: 100px;
-    background-color: orange;
+    background-color: #ffa500;
 }
 
 input[type=radio]:checked+#yeellow {
@@ -46,7 +72,7 @@ input[type=radio]:checked+#yeellow {
 #grreen {
     width: 100px;
     height: 100px;
-    background-color: olivedrab;
+    background-color: #6b8e23;
 }
 
 input[type=radio]:checked+#grreen {
@@ -59,7 +85,7 @@ input[type=radio]:checked+#grreen {
 #bllue {
     width: 100px;
     height: 100px;
-    background-color: midnightblue;
+    background-color: #191970;
 }
 
 input[type=radio]:checked+#bllue {
