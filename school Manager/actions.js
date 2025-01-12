@@ -1,5 +1,5 @@
 
 function whichSchool(who) {
     console.log("hi");
-    localStorage.setItem("school", who)
+    localStorage.setItem("school", who);
 }

@@ -2,6 +2,23 @@ form {
     background-color: white;
 }
 
+#heading {
+    display: flex;
+    flex-direction: row;
+}
+
+#head {
+    display: flex;
+    flex-direction: row;
+}
+
+#logoC {
+    display: flex;
+    flex-direction: row;
+    width: 0px;
+    height: 0px;
+}
+
 img {
     display: flex;
     width: 100px;
