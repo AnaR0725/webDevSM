@@ -502,14 +502,4 @@ function set() {
         }
     }
     logoC.style.padding = "0px 7px 10px 0px";
-    // else if (colorOne === 'yellow') {
-    //     adIn.style.backgroundColor = '#ffa500';
-    // }
-    // else if (colorOne === 'green') {
-    //     adIn.style.backgroundColor = '#6b8e23';
-    // }
-    // else if (colorOne === 'blue') {
-    //     adIn.style.backgroundColor = '#191970';
-    // }
-
 }
