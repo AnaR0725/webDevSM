@@ -1,5 +1,16 @@
 form {
     background-color: white;
+    display: flex;
+    width: 800px;
+    height: 1000px;
+    flex-direction: column;
+}
+
+div {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: wrap;
 }
 
 #heading {
@@ -64,102 +75,122 @@ input[type=radio]:checked+label {
     width: 100px;
     height: 100px;
     background-color: rgb(201, 39, 39);
+    margin-left: 5px;
+    margin-right: 5px;
 }
 
 input[type=radio]:checked+#reed {
     display: flex;
-    width: 100px;
-    height: 100px;
+    width: 94px;
+    height: 94px;
     border-style: solid;
+    margin-left: 5px;
+    margin-right: 5px;
 }
 
 #yeellow {
     width: 100px;
     height: 100px;
     background-color: #ffa500;
+    margin-right: 5px;
 }
 
 input[type=radio]:checked+#yeellow {
     display: flex;
-    width: 100px;
-    height: 100px;
+    width: 94px;
+    height: 94px;
     border-style: solid;
+    margin-right: 5px;
 }
 
 #grreen {
     width: 100px;
     height: 100px;
     background-color: #6b8e23;
+    margin-right: 5px;
 }
 
 input[type=radio]:checked+#grreen {
     display: flex;
-    width: 100px;
-    height: 100px;
+    width: 94px;
+    height: 94px;
     border-style: solid;
+    margin-right: 5px;
 }
 
 #bllue {
     width: 100px;
     height: 100px;
     background-color: #191970;
+    margin-right: 5px;
 }
 
 input[type=radio]:checked+#bllue {
     display: flex;
-    width: 100px;
-    height: 100px;
+    width: 94px;
+    height: 94px;
     border-style: solid;
+    margin-right: 5px;
 }
 
 #reed2 {
     width: 100px;
     height: 100px;
     background-color: rgb(201, 39, 39);
+    margin-left: 5px;
+    margin-right: 5px;
 }
 
 input[type=radio]:checked+#reed2 {
     display: flex;
-    width: 100px;
-    height: 100px;
+    width: 94px;
+    height: 94px;
     border-style: solid;
+    margin-left: 5px;
+    margin-right: 5px;
 }
 
 #yeellow2 {
     width: 100px;
     height: 100px;
     background-color: orange;
+    margin-right: 5px;
 }
 
 input[type=radio]:checked+#yeellow2 {
     display: flex;
-    width: 100px;
-    height: 100px;
+    width: 94px;
+    height: 94px;
     border-style: solid;
+    margin-right: 5px;
 }
 
 #grreen2 {
     width: 100px;
     height: 100px;
     background-color: olivedrab;
+    margin-right: 5px;
 }
 
 input[type=radio]:checked+#grreen2 {
     display: flex;
-    width: 100px;
-    height: 100px;
+    width: 94px;
+    height: 94px;
     border-style: solid;
+    margin-right: 5px;
 }
 
 #bllue2 {
     width: 100px;
     height: 100px;
     background-color: midnightblue;
+    margin-right: 5px;
 }
 
 input[type=radio]:checked+#bllue2 {
     display: flex;
-    width: 100px;
-    height: 100px;
+    width: 94px;
+    height: 94px;
     border-style: solid;
+    margin-right: 5px;
 }
