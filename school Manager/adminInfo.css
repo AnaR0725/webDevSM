@@ -6,6 +6,12 @@ form {
     flex-direction: column;
 }
 
+#enter {
+    display: inline-block;
+    width: 750px;
+    text-align: center;
+}
+
 div {
     display: flex;
     flex-direction: row;
