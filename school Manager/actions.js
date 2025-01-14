@@ -15,7 +15,6 @@ function whichSchool(who) {
     }
 }
 function check() {
-
     let cO = localStorage.getItem("ocolorOne");
     console.log(cO);
     let cT = localStorage.getItem("ocolorTwo");
