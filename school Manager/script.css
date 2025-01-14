@@ -63,19 +63,19 @@ h1 {
 }
 
 .s:nth-of-type(1) .dd-content {
-    background-color: rgb(155, 173, 118);
+    background-color: #9bad76;
 }
 
 .s:nth-of-type(2) .dd-content {
-    background-color: rgb(216, 176, 101);
+    background-color: #d8b065;
 }
 
 .s:nth-of-type(3) .dd-content {
-    background-color: rgb(89, 89, 151);
+    background-color: #595997;
 }
 
 .s:nth-of-type(4) .dd-content {
-    background-color: rgb(194, 114, 114);
+    background-color: #c27272;
 }
 
 .dd-content a {
@@ -98,7 +98,7 @@ h1 {
 }
 
 .s:nth-of-type(4) a:hover {
-    background-color: rgb(194, 134, 134);
+    background-color: #c28686;
 }
 
 .s:hover .dd-content {

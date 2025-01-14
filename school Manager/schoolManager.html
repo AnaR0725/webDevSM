@@ -8,13 +8,14 @@
     <link rel="stylesheet" href="script.css">
 </head>
 
-<body id="mainSM">
+<body id="mainSM" onload="check()">
     <h1>Mega School Manager</h1>
+    <!-- <button onclick="importData()">Import Data</button> -->
     <hr>
     <div class="all">
         <div class="s">
-            <button class="sc">Oakwook High School</button>
-            <div class="dd-content">
+            <button class="sc" id="bOHS">Oakwook High School</button>
+            <div class="dd-content" id="OHS">
                 <a id="OS" class="hi" name="OS" href="studentSI.html" onclick="whichSchool('OS')">Student</a>
                 <a id="OT" class="hi" name="OT" href="teacherSI.html" onclick="whichSchool('OT')">Teacher</a>
                 <a id="OA" class="hi" name="OA" href="adminSI.html" onclick="whichSchool('OA')">Admin</a>

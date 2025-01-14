@@ -2,11 +2,17 @@ form {
     background-color: white;
     display: flex;
     width: 800px;
-    height: 1000px;
+    height: 400px;
     flex-direction: column;
 }
 
 #enter {
+    display: inline-block;
+    width: 750px;
+    text-align: center;
+}
+
+button {
     display: inline-block;
     width: 750px;
     text-align: center;

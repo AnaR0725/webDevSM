@@ -1,505 +1,987 @@
 function check() {
     const adIn = document.getElementById('adIn');
     adIn.style.backgroundColor = 'ivory';
-    let oneColor = localStorage.getItem("colorOne");
-    let twoColor = localStorage.getItem("colorTwo");
-    let theLogo = localStorage.getItem("logo");
-    adIn.style.backgroundColor = 'oneColor';
+    let cO = localStorage.getItem("ocolorOne");
+    console.log(cO);
+    let cT = localStorage.getItem("ocolorTwo");
+    console.log(cT);
+    let lo = localStorage.getItem("ologo");
+    console.log(lo);
+
+    if (cO === 'red') {
+        adIn.style.backgroundColor = '#c92727';
+    }
+    else if (cO === 'yellow') {
+        adIn.style.backgroundColor = '#ffa500';
+    }
+    else if (cO === 'green') {
+        adIn.style.backgroundColor = '#6b8e23';
+    }
+    else if (cO === 'blue') {
+        adIn.style.backgroundColor = '#191970';
+    }
+    const ologoC = document.getElementById('ologoC');
+    if (lo === 'treeologo') {
+        if (cO === 'red') {
+            if (cT === 'red2') {
+                ologoC.src = "trr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "tyr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "tgr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "tbr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'yellow') {
+            if (cT === 'red2') {
+                ologoC.src = "try.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "tyy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "tgy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "tby.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'green') {
+            if (cT === 'red2') {
+                ologoC.src = "trg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "tyg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "tgg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "tbg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'blue') {
+            if (cT === 'red2') {
+                ologoC.src = "trb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "tyb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "tgb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "tbb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+    }
+    else if (lo === 'pawologo') {
+        if (cO === 'red') {
+            if (cT === 'red2') {
+                ologoC.src = "prr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "pyr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "pgr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "pbr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'yellow') {
+            if (cT === 'red2') {
+                ologoC.src = "pry.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "pyy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "pgy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "pby.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'green') {
+            if (cT === 'red2') {
+                ologoC.src = "prg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "pyg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "pgg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "pbg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'blue') {
+            if (cT === 'red2') {
+                ologoC.src = "prb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "pyb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "pgb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "pbb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+    }
+    else if (lo === 'birdologo') {
+        if (cO === 'red') {
+            if (cT === 'red2') {
+                ologoC.src = "brr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "byr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "bgr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "bbr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'yellow') {
+            if (cT === 'red2') {
+                ologoC.src = "bry.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "byy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "bgy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "bby.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'green') {
+            if (cT === 'red2') {
+                ologoC.src = "brg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "byg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "bgg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "bbg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'blue') {
+            if (cT === 'red2') {
+                ologoC.src = "brb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "byb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "bgb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "bbb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+    }
+    else if (lo === 'flowerologo') {
+        if (cO === 'red') {
+            if (cT === 'red2') {
+                ologoC.src = "frr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "fyr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "fgr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "fbr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'yellow') {
+            if (cT === 'red2') {
+                ologoC.src = "fry.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "fyy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "fgy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "fby.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'green') {
+            if (cT === 'red2') {
+                ologoC.src = "frg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "fyg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "fgg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "fbg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'blue') {
+            if (cT === 'red2') {
+                ologoC.src = "frb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "fyb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "fgb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "fbb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+    }
+    else if (lo === 'starologo') {
+        if (cO === 'red') {
+            if (cT === 'red2') {
+                ologoC.src = "srr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "syr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "sgr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "sbr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'yellow') {
+            if (cT === 'red2') {
+                ologoC.src = "sry.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "syy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "sgy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "sby.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'green') {
+            if (cT === 'red2') {
+                ologoC.src = "srg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "syg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "sgg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "sbg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (cO === 'blue') {
+            if (cT === 'red2') {
+                ologoC.src = "srb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'yellow2') {
+                ologoC.src = "syb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'green2') {
+                ologoC.src = "sgb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (cT === 'blue2') {
+                ologoC.src = "sbb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+    }
+    ologoC.style.padding = "0px 7px 10px 0px";
+}
+function back() {
+    // let cO = localStorage.getItem("ocolorOne");
+    // console.log(cO);
+    // let cT = localStorage.getItem("ocolorTwo");
+    // console.log(cT);
+    // let lo = localStorage.getItem("ologo");
+    // console.log(lo);
+    window.location = "adminSI.html";
 }
 function set() {
     const radiosOne = document.getElementsByName('color#1');
-    let colorOne = 'none';
+    let ocolorOne = 'none';
     for (var i = 0, length = radiosOne.length; i < length; i++) {
         if (radiosOne[i].checked) {
-            colorOne = radiosOne[i].value;
-            localStorage.setItem("colorOne", radiosOne[i].value);
+            ocolorOne = radiosOne[i].value;
+            localStorage.setItem("ocolorOne", radiosOne[i].value);
+            let cO = localStorage.getItem("ocolorOne");
+            console.log(cO);
             break;
         }
     }
-    console.log(colorOne);
+    console.log(ocolorOne);
     const radiosTwo = document.getElementsByName('color#2');
-    let colorTwo = 'none';
+    let ocolorTwo = 'none';
     for (var i = 0, length = radiosTwo.length; i < length; i++) {
         if (radiosTwo[i].checked) {
-            colorTwo = radiosTwo[i].value;
-            localStorage.setItem("colorTwo", radiosTwo[i].value);
+            ocolorTwo = radiosTwo[i].value;
+            localStorage.setItem("ocolorTwo", radiosTwo[i].value);
+            let cT = localStorage.getItem("ocolorTwo");
+            console.log(cT);
             break;
         }
     }
-    console.log(colorTwo);
-    const radiosThree = document.getElementsByName('logos');
-    let logo = 'none';
+    console.log(ocolorTwo);
+    const radiosThree = document.getElementsByName('ologos');
+    let ologo = 'none';
     for (var i = 0, length = radiosThree.length; i < length; i++) {
         if (radiosThree[i].checked) {
-            logo = radiosThree[i].value;
-            localStorage.setItem("logo", radiosThree[i].value);
+            ologo = radiosThree[i].value;
+            localStorage.setItem("ologo", radiosThree[i].value);
+            let lo = localStorage.getItem("ologo");
+            console.log(lo);
             break;
         }
     }
-    console.log(logo);
+    console.log(ologo);
     const adIn = document.getElementById('adIn');
-    if (colorOne === 'red') {
+    if (ocolorOne === 'red') {
         adIn.style.backgroundColor = '#c92727';
     }
-    else if (colorOne === 'yellow') {
+    else if (ocolorOne === 'yellow') {
         adIn.style.backgroundColor = '#ffa500';
     }
-    else if (colorOne === 'green') {
+    else if (ocolorOne === 'green') {
         adIn.style.backgroundColor = '#6b8e23';
     }
-    else if (colorOne === 'blue') {
+    else if (ocolorOne === 'blue') {
         adIn.style.backgroundColor = '#191970';
     }
-    const logoC = document.getElementById('logoC');
-    if (logo === 'treeLogo') {
-        if (colorOne === 'red') {
-            if (colorTwo === 'red2') {
-                logoC.src = "trr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+    const ologoC = document.getElementById('ologoC');
+    if (ologo === 'treeologo') {
+        if (ocolorOne === 'red') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "trr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "tyr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "tyr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'green2') {
-                logoC.src = "tgr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "tgr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "tbr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-        }
-        else if (colorOne === 'yellow') {
-            if (colorTwo === 'red2') {
-                logoC.src = "try.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "tyy.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'green2') {
-                logoC.src = "tgy.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "tby.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "tbr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
         }
-        else if (colorOne === 'green') {
-            if (colorTwo === 'red2') {
-                logoC.src = "trg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+        else if (ocolorOne === 'yellow') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "try.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "tyg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "tyy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'green2') {
-                logoC.src = "tgg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "tgy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "tbg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-        }
-        else if (colorOne === 'blue') {
-            if (colorTwo === 'red2') {
-                logoC.src = "trb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "tyb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'green2') {
-                logoC.src = "tgb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "tbb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "tby.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
         }
-    }
-    else if (logo === 'pawLogo') {
-        if (colorOne === 'red') {
-            if (colorTwo === 'red2') {
-                logoC.src = "prr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+        else if (ocolorOne === 'green') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "trg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "pyr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "tyg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'green2') {
-                logoC.src = "pgr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "tgg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "pbr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "tbg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
         }
-        else if (colorOne === 'yellow') {
-            if (colorTwo === 'red2') {
-                logoC.src = "pry.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+        else if (ocolorOne === 'blue') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "trb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "pyy.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "tyb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'green2') {
-                logoC.src = "pgy.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "tgb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "pby.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-        }
-        else if (colorOne === 'green') {
-            if (colorTwo === 'red2') {
-                logoC.src = "prg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "pyg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'green2') {
-                logoC.src = "pgg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "pbg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-        }
-        else if (colorOne === 'blue') {
-            if (colorTwo === 'red2') {
-                logoC.src = "prb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "pyb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'green2') {
-                logoC.src = "pgb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "pbb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "tbb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
         }
     }
-    else if (logo === 'birdLogo') {
-        if (colorOne === 'red') {
-            if (colorTwo === 'red2') {
-                logoC.src = "brr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+    else if (ologo === 'pawologo') {
+        if (ocolorOne === 'red') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "prr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "byr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "pyr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'green2') {
-                logoC.src = "bgr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "pgr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "bbr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-        }
-        else if (colorOne === 'yellow') {
-            if (colorTwo === 'red2') {
-                logoC.src = "bry.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "byy.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'green2') {
-                logoC.src = "bgy.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "bby.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "pbr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
         }
-        else if (colorOne === 'green') {
-            if (colorTwo === 'red2') {
-                logoC.src = "brg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+        else if (ocolorOne === 'yellow') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "pry.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "byg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "pyy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'green2') {
-                logoC.src = "bgg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "pgy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "bbg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-        }
-        else if (colorOne === 'blue') {
-            if (colorTwo === 'red2') {
-                logoC.src = "brb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "byb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'green2') {
-                logoC.src = "bgb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "bbb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "pby.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
         }
-    }
-    else if (logo === 'flowerLogo') {
-        if (colorOne === 'red') {
-            if (colorTwo === 'red2') {
-                logoC.src = "frr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+        else if (ocolorOne === 'green') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "prg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "fyr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "pyg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'green2') {
-                logoC.src = "fgr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "pgg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "fbr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "pbg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
         }
-        else if (colorOne === 'yellow') {
-            if (colorTwo === 'red2') {
-                logoC.src = "fry.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+        else if (ocolorOne === 'blue') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "prb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "fyy.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "pyb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'green2') {
-                logoC.src = "fgy.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "pgb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "fby.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-        }
-        else if (colorOne === 'green') {
-            if (colorTwo === 'red2') {
-                logoC.src = "frg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "fyg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'green2') {
-                logoC.src = "fgg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "fbg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-        }
-        else if (colorOne === 'blue') {
-            if (colorTwo === 'red2') {
-                logoC.src = "frb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "fyb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'green2') {
-                logoC.src = "fgb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "fbb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "pbb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
         }
     }
-    else if (logo === 'starLogo') {
-        if (colorOne === 'red') {
-            if (colorTwo === 'red2') {
-                logoC.src = "srr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+    else if (ologo === 'birdologo') {
+        if (ocolorOne === 'red') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "brr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "syr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "byr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'green2') {
-                logoC.src = "sgr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "bgr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "sbr.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-        }
-        else if (colorOne === 'yellow') {
-            if (colorTwo === 'red2') {
-                logoC.src = "sry.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "syy.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'green2') {
-                logoC.src = "sgy.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
-            }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "sby.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "bbr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
         }
-        else if (colorOne === 'green') {
-            if (colorTwo === 'red2') {
-                logoC.src = "srg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+        else if (ocolorOne === 'yellow') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "bry.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "syg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "byy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'green2') {
-                logoC.src = "sgg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "bgy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "sbg.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "bby.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
         }
-        else if (colorOne === 'blue') {
-            if (colorTwo === 'red2') {
-                logoC.src = "srb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+        else if (ocolorOne === 'green') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "brg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'yellow2') {
-                logoC.src = "syb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "byg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'green2') {
-                logoC.src = "sgb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "bgg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
-            else if (colorTwo === 'blue2') {
-                logoC.src = "sbb.png";
-                logoC.style.height = '100px';
-                logoC.style.width = '100px';
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "bbg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (ocolorOne === 'blue') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "brb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "byb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "bgb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "bbb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
             }
         }
     }
-    logoC.style.padding = "0px 7px 10px 0px";
+    else if (ologo === 'flowerologo') {
+        if (ocolorOne === 'red') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "frr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "fyr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "fgr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "fbr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (ocolorOne === 'yellow') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "fry.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "fyy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "fgy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "fby.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (ocolorOne === 'green') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "frg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "fyg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "fgg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "fbg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (ocolorOne === 'blue') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "frb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "fyb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "fgb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "fbb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+    }
+    else if (ologo === 'starologo') {
+        if (ocolorOne === 'red') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "srr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "syr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "sgr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "sbr.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (ocolorOne === 'yellow') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "sry.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "syy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "sgy.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "sby.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (ocolorOne === 'green') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "srg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "syg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "sgg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "sbg.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+        else if (ocolorOne === 'blue') {
+            if (ocolorTwo === 'red2') {
+                ologoC.src = "srb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'yellow2') {
+                ologoC.src = "syb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'green2') {
+                ologoC.src = "sgb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+            else if (ocolorTwo === 'blue2') {
+                ologoC.src = "sbb.png";
+                ologoC.style.height = '100px';
+                ologoC.style.width = '100px';
+            }
+        }
+    }
+    ologoC.style.padding = "0px 7px 10px 0px";
 }
