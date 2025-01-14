@@ -43,6 +43,7 @@ function passcodeprotect() {
     }
 }
 function pract() {
+    console.log("hello?");
     const message = document.getElementById('message');
     const adSI = document.getElementById('adSI');
     let val = localStorage.getItem("school");
@@ -50,11 +51,11 @@ function pract() {
         message.textContent = "Oakwook High School";
         adSI.style.backgroundColor = 'rgb(155, 173, 118)';
         console.log(val);
-        let cO = localStorage.getItem("colorOne");
+        let cO = localStorage.getItem("ocolorOne");
         console.log(cO);
-        let cT = localStorage.getItem("colorTwo");
+        let cT = localStorage.getItem("ocolorTwo");
         console.log(cT);
-        let lo = localStorage.getItem("logo");
+        let lo = localStorage.getItem("ologo");
         console.log(lo);
         if (cO === 'red') {
             adSI.style.backgroundColor = '#c92727';
@@ -68,458 +69,458 @@ function pract() {
         else if (cO === 'blue') {
             adSI.style.backgroundColor = '#191970';
         }
-        const logoC = document.getElementById('logoC');
-        if (lo === 'treeLogo') {
+        const ologoC = document.getElementById('logoC');
+        if (lo === "treeLogo") {
             if (cO === 'red') {
                 if (cT === 'red2') {
-                    logoC.src = "trr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "trr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "tyr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "tyr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "tgr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "tgr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "tbr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "tbr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'yellow') {
                 if (cT === 'red2') {
-                    logoC.src = "try.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "try.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "tyy.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "tyy.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "tgy.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "tgy.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "tby.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "tby.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'green') {
                 if (cT === 'red2') {
-                    logoC.src = "trg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "trg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "tyg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "tyg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "tgg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "tgg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "tbg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "tbg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'blue') {
                 if (cT === 'red2') {
-                    logoC.src = "trb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "trb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "tyb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "tyb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "tgb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "tgb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "tbb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "tbb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
         }
         else if (lo === 'pawLogo') {
             if (cO === 'red') {
                 if (cT === 'red2') {
-                    logoC.src = "prr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "prr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "pyr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "pyr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "pgr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "pgr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "pbr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "pbr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'yellow') {
                 if (cT === 'red2') {
-                    logoC.src = "pry.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "pry.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "pyy.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "pyy.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "pgy.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "pgy.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "pby.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "pby.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'green') {
                 if (cT === 'red2') {
-                    logoC.src = "prg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "prg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "pyg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "pyg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "pgg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "pgg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "pbg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "pbg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'blue') {
                 if (cT === 'red2') {
-                    logoC.src = "prb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "prb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "pyb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "pyb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "pgb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "pgb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "pbb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "pbb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
         }
         else if (lo === 'birdLogo') {
             if (cO === 'red') {
                 if (cT === 'red2') {
-                    logoC.src = "brr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "brr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "byr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "byr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "bgr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "bgr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "bbr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "bbr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'yellow') {
                 if (cT === 'red2') {
-                    logoC.src = "bry.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "bry.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "byy.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "byy.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "bgy.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "bgy.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "bby.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "bby.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'green') {
                 if (cT === 'red2') {
-                    logoC.src = "brg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "brg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "byg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "byg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "bgg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "bgg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "bbg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "bbg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'blue') {
                 if (cT === 'red2') {
-                    logoC.src = "brb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "brb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "byb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "byb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "bgb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "bgb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "bbb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "bbb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
         }
         else if (lo === 'flowerLogo') {
             if (cO === 'red') {
                 if (cT === 'red2') {
-                    logoC.src = "frr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "frr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "fyr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "fyr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "fgr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "fgr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "fbr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "fbr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'yellow') {
                 if (cT === 'red2') {
-                    logoC.src = "fry.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "fry.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "fyy.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "fyy.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "fgy.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "fgy.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "fby.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "fby.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'green') {
                 if (cT === 'red2') {
-                    logoC.src = "frg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "frg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "fyg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "fyg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "fgg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "fgg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "fbg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "fbg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'blue') {
                 if (cT === 'red2') {
-                    logoC.src = "frb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "frb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "fyb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "fyb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "fgb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "fgb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "fbb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "fbb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
         }
         else if (lo === 'starLogo') {
             if (cO === 'red') {
                 if (cT === 'red2') {
-                    logoC.src = "srr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "srr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "syr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "syr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "sgr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "sgr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "sbr.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "sbr.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'yellow') {
                 if (cT === 'red2') {
-                    logoC.src = "sry.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "sry.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "syy.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "syy.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "sgy.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "sgy.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "sby.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "sby.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'green') {
                 if (cT === 'red2') {
-                    logoC.src = "srg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "srg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "syg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "syg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "sgg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "sgg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "sbg.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "sbg.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
             else if (cO === 'blue') {
                 if (cT === 'red2') {
-                    logoC.src = "srb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "srb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'yellow2') {
-                    logoC.src = "syb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "syb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'green2') {
-                    logoC.src = "sgb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "sgb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
                 else if (cT === 'blue2') {
-                    logoC.src = "sbb.png";
-                    logoC.style.height = '100px';
-                    logoC.style.width = '100px';
+                    ologoC.src = "sbb.png";
+                    ologoC.style.height = '100px';
+                    ologoC.style.width = '100px';
                 }
             }
         }
-        logoC.style.padding = "0px 7px 10px 0px";
+        ologoC.style.padding = "0px 7px 10px 0px";
 
     }
     else if (val === 'BA') {

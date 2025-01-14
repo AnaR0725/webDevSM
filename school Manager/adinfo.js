@@ -20,8 +20,8 @@ function check() {
     else if (cO === 'blue') {
         adIn.style.backgroundColor = '#191970';
     }
-    const ologoC = document.getElementById('ologoC');
-    if (lo === 'treeologo') {
+    const ologoC = document.getElementById('logoC');
+    if (lo === 'treeLogo') {
         if (cO === 'red') {
             if (cT === 'red2') {
                 ologoC.src = "trr.png";
@@ -111,7 +111,7 @@ function check() {
             }
         }
     }
-    else if (lo === 'pawologo') {
+    else if (lo === 'pawLogo') {
         if (cO === 'red') {
             if (cT === 'red2') {
                 ologoC.src = "prr.png";
@@ -201,7 +201,7 @@ function check() {
             }
         }
     }
-    else if (lo === 'birdologo') {
+    else if (lo === 'birdLogo') {
         if (cO === 'red') {
             if (cT === 'red2') {
                 ologoC.src = "brr.png";
@@ -291,7 +291,7 @@ function check() {
             }
         }
     }
-    else if (lo === 'flowerologo') {
+    else if (lo === 'flowerLogo') {
         if (cO === 'red') {
             if (cT === 'red2') {
                 ologoC.src = "frr.png";
@@ -381,7 +381,7 @@ function check() {
             }
         }
     }
-    else if (lo === 'starologo') {
+    else if (lo === 'starLogo') {
         if (cO === 'red') {
             if (cT === 'red2') {
                 ologoC.src = "srr.png";
@@ -474,15 +474,17 @@ function check() {
     ologoC.style.padding = "0px 7px 10px 0px";
 }
 function back() {
-    // let cO = localStorage.getItem("ocolorOne");
-    // console.log(cO);
-    // let cT = localStorage.getItem("ocolorTwo");
-    // console.log(cT);
-    // let lo = localStorage.getItem("ologo");
-    // console.log(lo);
+    let cO = localStorage.getItem("ocolorOne");
+    console.log(cO);
+    let cT = localStorage.getItem("ocolorTwo");
+    console.log(cT);
+    let lo = localStorage.getItem("ologo");
+    console.log(lo);
     window.location = "adminSI.html";
 }
 function set() {
+    let val = localStorage.getItem("school");
+    console.log(val);
     const radiosOne = document.getElementsByName('color#1');
     let ocolorOne = 'none';
     for (var i = 0, length = radiosOne.length; i < length; i++) {
@@ -492,6 +494,7 @@ function set() {
             let cO = localStorage.getItem("ocolorOne");
             console.log(cO);
             break;
+
         }
     }
     console.log(ocolorOne);
@@ -504,10 +507,11 @@ function set() {
             let cT = localStorage.getItem("ocolorTwo");
             console.log(cT);
             break;
+
         }
     }
     console.log(ocolorTwo);
-    const radiosThree = document.getElementsByName('ologos');
+    const radiosThree = document.getElementsByName('logos');
     let ologo = 'none';
     for (var i = 0, length = radiosThree.length; i < length; i++) {
         if (radiosThree[i].checked) {
@@ -532,8 +536,8 @@ function set() {
     else if (ocolorOne === 'blue') {
         adIn.style.backgroundColor = '#191970';
     }
-    const ologoC = document.getElementById('ologoC');
-    if (ologo === 'treeologo') {
+    const ologoC = document.getElementById('logoC');
+    if (ologo === 'treeLogo') {
         if (ocolorOne === 'red') {
             if (ocolorTwo === 'red2') {
                 ologoC.src = "trr.png";
@@ -623,7 +627,7 @@ function set() {
             }
         }
     }
-    else if (ologo === 'pawologo') {
+    else if (ologo === 'pawLogo') {
         if (ocolorOne === 'red') {
             if (ocolorTwo === 'red2') {
                 ologoC.src = "prr.png";
@@ -713,7 +717,7 @@ function set() {
             }
         }
     }
-    else if (ologo === 'birdologo') {
+    else if (ologo === 'birdLogo') {
         if (ocolorOne === 'red') {
             if (ocolorTwo === 'red2') {
                 ologoC.src = "brr.png";
@@ -803,7 +807,7 @@ function set() {
             }
         }
     }
-    else if (ologo === 'flowerologo') {
+    else if (ologo === 'flowerLogo') {
         if (ocolorOne === 'red') {
             if (ocolorTwo === 'red2') {
                 ologoC.src = "frr.png";
@@ -893,7 +897,7 @@ function set() {
             }
         }
     }
-    else if (ologo === 'starologo') {
+    else if (ologo === 'starLogo') {
         if (ocolorOne === 'red') {
             if (ocolorTwo === 'red2') {
                 ologoC.src = "srr.png";
