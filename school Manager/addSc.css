@@ -1,0 +1,212 @@
+form {
+    background-color: white;
+    display: flex;
+    width: 800px;
+    height: 600px;
+    flex-direction: column;
+}
+
+body {
+    background-color: ivory;
+}
+
+#enter {
+    display: inline-block;
+    width: 750px;
+    text-align: center;
+}
+
+button {
+    display: inline-block;
+    width: 750px;
+    text-align: center;
+}
+
+div {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+#heading {
+    display: flex;
+    flex-direction: row;
+}
+
+#head {
+    display: flex;
+    flex-direction: row;
+}
+
+#logoC {
+    display: flex;
+    flex-direction: row;
+    width: 0px;
+    height: 0px;
+}
+
+img {
+    display: flex;
+    width: 100px;
+    height: 100px;
+}
+
+input[type=radio] {
+    display: none;
+    margin: 10px;
+}
+
+input[type=radio]+label {
+    display: inline-block;
+    margin: -2px;
+    padding: 4px 12px;
+}
+
+input[type=radio]:checked+label {
+    background-image: none;
+}
+
+#tree {
+    display: flex;
+}
+
+#bird {
+    display: flex;
+}
+
+#paw {
+    display: flex;
+}
+
+#flower {
+    display: flex;
+}
+
+#star {
+    display: flex;
+}
+
+#reed {
+    width: 100px;
+    height: 100px;
+    background-color: rgb(201, 39, 39);
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+input[type=radio]:checked+#reed {
+    display: flex;
+    width: 94px;
+    height: 94px;
+    border-style: solid;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+#yeellow {
+    width: 100px;
+    height: 100px;
+    background-color: #ffa500;
+    margin-right: 5px;
+}
+
+input[type=radio]:checked+#yeellow {
+    display: flex;
+    width: 94px;
+    height: 94px;
+    border-style: solid;
+    margin-right: 5px;
+}
+
+#grreen {
+    width: 100px;
+    height: 100px;
+    background-color: #6b8e23;
+    margin-right: 5px;
+}
+
+input[type=radio]:checked+#grreen {
+    display: flex;
+    width: 94px;
+    height: 94px;
+    border-style: solid;
+    margin-right: 5px;
+}
+
+#bllue {
+    width: 100px;
+    height: 100px;
+    background-color: #191970;
+    margin-right: 5px;
+}
+
+input[type=radio]:checked+#bllue {
+    display: flex;
+    width: 94px;
+    height: 94px;
+    border-style: solid;
+    margin-right: 5px;
+}
+
+#reed2 {
+    width: 100px;
+    height: 100px;
+    background-color: rgb(201, 39, 39);
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+input[type=radio]:checked+#reed2 {
+    display: flex;
+    width: 94px;
+    height: 94px;
+    border-style: solid;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+#yeellow2 {
+    width: 100px;
+    height: 100px;
+    background-color: orange;
+    margin-right: 5px;
+}
+
+input[type=radio]:checked+#yeellow2 {
+    display: flex;
+    width: 94px;
+    height: 94px;
+    border-style: solid;
+    margin-right: 5px;
+}
+
+#grreen2 {
+    width: 100px;
+    height: 100px;
+    background-color: olivedrab;
+    margin-right: 5px;
+}
+
+input[type=radio]:checked+#grreen2 {
+    display: flex;
+    width: 94px;
+    height: 94px;
+    border-style: solid;
+    margin-right: 5px;
+}
+
+#bllue2 {
+    width: 100px;
+    height: 100px;
+    background-color: midnightblue;
+    margin-right: 5px;
+}
+
+input[type=radio]:checked+#bllue2 {
+    display: flex;
+    width: 94px;
+    height: 94px;
+    border-style: solid;
+    margin-right: 5px;
+}
