@@ -1,18 +1,19 @@
 function whichSchool(who) {
     console.log("hi");
     localStorage.setItem("school", who);
-    if (who === 'OA') {
-        window.location = "adminSI.html";
-    }
-    else if (who === 'BA') {
-        window.location = "badminSI.html";
-    }
-    else if (who === 'RA') {
-        window.location = "radminSI.html";
-    }
-    else if (who === 'LA') {
-        window.location = "ladminSI.html";
-    }
+    window.location = "adminSI.html";
+    // if (who === 'OA') {
+    //     window.location = "adminSI.html";
+    // }
+    // else if (who === 'BA') {
+    //     window.location = "badminSI.html";
+    // }
+    // else if (who === 'RA') {
+    //     window.location = "radminSI.html";
+    // }
+    // else if (who === 'LA') {
+    //     window.location = "ladminSI.html";
+    // }
 }
 function check() {
     let cO = localStorage.getItem("ocolorOne");
