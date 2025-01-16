@@ -1,4 +1,6 @@
 function set() {
+    let m1 = false;
+    let m2 = false;
     let schoolName = 'none';
     let userin = 'none';
     let passin = 'none';
@@ -11,6 +13,7 @@ function set() {
     if (passin.length >= 8 && passin.includes('-') && letters.test(passin) && numbers.test(passin)) {
         message.textContent = 'Password good';
         message.style.color = 'green';
+        m1 = true;
     }
     else {
         message.textContent = 'Password requires: 8 characters, letters, numbers, and - symbol';
@@ -23,7 +26,6 @@ function set() {
         if (radiosOne[i].checked) {
             colorOne = radiosOne[i].value;
             break;
-
         }
     }
     console.log(colorOne);
@@ -53,5 +55,9 @@ function set() {
     else {
         message2.textContent = 'You good';
         message2.style.color = 'green';
+        m2 = true;
+    }
+    if (m1 === true && m2 === true) {
+        window.location = "schoolManager.html";
     }
 }
