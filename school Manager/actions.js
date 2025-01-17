@@ -3,7 +3,7 @@ function whichSchool(who) {
     localStorage.setItem("school", who);
     window.location = "adminSI.html";
 }
-function check() {
+function reset() {
     let schools = [
         {
             "name": "Oakwook High School",
@@ -39,7 +39,15 @@ function check() {
         },
     ]
     localStorage.schools = JSON.stringify(schools);
-
+}
+function check() {
+    let school = null;
+    if (localStorage.getItem("schools") === null) {
+        reset();
+    }
+    else {
+        schools = JSON.parse(localStorage.schools);
+    }
     let cO = 'none';
     let cT = 'none';
     let lo = 'none';

@@ -1,5 +1,4 @@
 function passcodeprotect() {
-
     let val = localStorage.getItem("school");
     console.log(val);
     let username = "hi";
