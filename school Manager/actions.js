@@ -39,8 +39,10 @@ function reset() {
         },
     ]
     localStorage.schools = JSON.stringify(schools);
+    localStorage.setItem("allHeight", 600);
 }
 function check() {
+    localStorage.setItem("allHeight", 600);
     let school = null;
     if (localStorage.getItem("schools") === null) {
         reset();
@@ -78,6 +80,9 @@ function check() {
             hs = document.getElementById('LHS');
             bhs = document.getElementById('bLHS');
         }
+        else {
+            break;
+        }
 
         if (cO === 'red') {
             bhs.style.backgroundColor = '#c92727';
@@ -97,6 +102,63 @@ function check() {
         }
         i++
     }
+    let o = 4;
+    let all = 'none';
+    let newheight = 0;
+    while (schools.length > o) {
+        console.log("done");
+        let schoolName = schools[o].name;
+        console.log(schoolName);
+        cO = schools[o].color1;
+        console.log(cO);
+        cT = schools[o].color2;
+        console.log(cT);
+        lo = schools[o].logo;
+        console.log(lo);
+        let fId = "b" + schoolName.split(' ')[0] + "HS";
+        let sId = schoolName.split(' ')[0] + "HS";
+        let stID = schoolName.split(' ')[0] + "S";
+        let teID = schoolName.split(' ')[0] + "T";
+        let adID = schoolName.split(' ')[0] + "A";
+        const div = document.createElement('div');
+        div.className = 's';
+        div.innerHTML = ` 
+            <button class="sc" id="${fId}">${schoolName}</button> 
+            <div class="dd-content" id="${sId}"> 
+                <a id="${stID}" class="hi" name= "${stID}" href="studentSI.html" onclick="whichSchool('OS')">Student</a> 
+                <a id="${teID}" class="hi" name="${teID}" href="teacherSI.html" onclick="whichSchool('OT')">Teacher</a> 
+                <a id="${adID}" class="hi" name="${adID}" onclick="whichSchool(${adID})">Admin</a> 
+            </div> 
+        `;
+        document.getElementById('all').appendChild(div);
+        console.log("done");
+        hs = document.getElementById(sId);
+        bhs = document.getElementById(fId);
+        if (cO === 'red') {
+            bhs.style.backgroundColor = '#c92727';
+            hs.style.backgroundColor = '#c27272';
+        }
+        else if (cO === 'yellow') {
+            bhs.style.backgroundColor = '#ffa500';
+            hs.style.backgroundColor = '#d8b065';
+        }
+        else if (cO === 'green') {
+            bhs.style.backgroundColor = '#6b8e23';
+            hs.style.backgroundColor = '#9bad76';
+        }
+        else if (cO === 'blue') {
+            bhs.style.backgroundColor = '#191970';
+            hs.style.backgroundColor = '#595997';
+        }
+        bhs.style.color = "white";
+        o++;
+        all = document.getElementById('all');
+        newheight = parseInt(localStorage.getItem("allHeight")) + 100;
+        localStorage.allHeight = parseInt(localStorage.getItem("allHeight")) + 100;
+        console.log(newheight);
+        all.style.height = newheight + 'px';
+    }
+
 }
 
 function addSchool() {
