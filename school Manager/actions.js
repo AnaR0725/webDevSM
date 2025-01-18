@@ -56,7 +56,9 @@ function check() {
     let hs = 'none';
     let bhs = 'none';
     let i = 0;
-    while (i < schools.length) {
+    let theHS = "";
+    let thebHS = "";
+    while (i < 4) {
         console.log(schools[i].name);
         cO = schools[i].color1;
         console.log(cO);
@@ -64,26 +66,10 @@ function check() {
         console.log(cT);
         lo = schools[i].logo;
         console.log(lo);
-        if (schools[i].name === "Oakwook High School") {
-            hs = document.getElementById('OHS');
-            bhs = document.getElementById('bOHS');
-        }
-        else if (schools[i].name === "Brookstone High School") {
-            hs = document.getElementById('BHS');
-            bhs = document.getElementById('bBHS');
-        }
-        else if (schools[i].name === "Ravenswood High School") {
-            hs = document.getElementById('RHS');
-            bhs = document.getElementById('bRHS');
-        }
-        else if (schools[i].name === "Langford High School") {
-            hs = document.getElementById('LHS');
-            bhs = document.getElementById('bLHS');
-        }
-        else {
-            break;
-        }
-
+        theHS = schools[i].name.split(' ')[0] + "HS";
+        hs = document.getElementById(theHS);
+        thebHS = "b" + schools[i].name.split(' ')[0] + "HS";
+        bhs = document.getElementById(thebHS);
         if (cO === 'red') {
             bhs.style.backgroundColor = '#c92727';
             hs.style.backgroundColor = '#c27272';
@@ -127,7 +113,7 @@ function check() {
             <div class="dd-content" id="${sId}"> 
                 <a id="${stID}" class="hi" name= "${stID}" href="studentSI.html" onclick="whichSchool('OS')">Student</a> 
                 <a id="${teID}" class="hi" name="${teID}" href="teacherSI.html" onclick="whichSchool('OT')">Teacher</a> 
-                <a id="${adID}" class="hi" name="${adID}" onclick="whichSchool(${adID})">Admin</a> 
+                <a id="${adID}" class="hi" name="${adID}" onclick="whichSchool('${adID}')">Admin</a> 
             </div> 
         `;
         document.getElementById('all').appendChild(div);

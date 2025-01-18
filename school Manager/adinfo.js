@@ -8,41 +8,8 @@ function check() {
     let cT = 'none';
     let lo = 'none';
     let i = 0;
-    while (i < schools.length) {
-        if (schools[i].name === "Oakwook High School" && val === 'OA') {
-            name = schools[i].name;
-            console.log(name);
-            cO = schools[i].color1;
-            console.log(cO);
-            cT = schools[i].color2;
-            console.log(cT);
-            lo = schools[i].logo;
-            console.log(lo);
-            break;
-        }
-        else if (schools[i].name === "Brookstone High School" && val === 'BA') {
-            name = schools[i].name;
-            console.log(name);
-            cO = schools[i].color1;
-            console.log(cO);
-            cT = schools[i].color2;
-            console.log(cT);
-            lo = schools[i].logo;
-            console.log(lo);
-            break;
-        }
-        else if (schools[i].name === "Ravenswood High School" && val === 'RA') {
-            name = schools[i].name;
-            console.log(name);
-            cO = schools[i].color1;
-            console.log(cO);
-            cT = schools[i].color2;
-            console.log(cT);
-            lo = schools[i].logo;
-            console.log(lo);
-            break;
-        }
-        else if (schools[i].name === "Langford High School" && val === 'LA') {
+    while (schools.length > i) {
+        if (val.includes(schools[i].name.split(' ')[0])) {
             name = schools[i].name;
             console.log(name);
             cO = schools[i].color1;
@@ -534,44 +501,8 @@ function set() {
     let lo = 'none';
     let i = 0;
     let num = 'none';
-    while (i < schools.length) {
-        if (schools[i].name === "Oakwook High School" && val === 'OA') {
-            name = schools[i].name;
-            console.log(name);
-            cO = schools[i].color1;
-            console.log(cO);
-            cT = schools[i].color2;
-            console.log(cT);
-            lo = schools[i].logo;
-            console.log(lo);
-            num = i;
-            break;
-        }
-        else if (schools[i].name === "Brookstone High School" && val === 'BA') {
-            name = schools[i].name;
-            console.log(name);
-            cO = schools[i].color1;
-            console.log(cO);
-            cT = schools[i].color2;
-            console.log(cT);
-            lo = schools[i].logo;
-            console.log(lo);
-            num = i;
-            break;
-        }
-        else if (schools[i].name === "Ravenswood High School" && val === 'RA') {
-            name = schools[i].name;
-            console.log(name);
-            cO = schools[i].color1;
-            console.log(cO);
-            cT = schools[i].color2;
-            console.log(cT);
-            lo = schools[i].logo;
-            console.log(lo);
-            num = i;
-            break;
-        }
-        else if (schools[i].name === "Langford High School" && val === 'LA') {
+    while (schools.length > i) {
+        if (val.includes(schools[i].name.split(' ')[0])) {
             name = schools[i].name;
             console.log(name);
             cO = schools[i].color1;
