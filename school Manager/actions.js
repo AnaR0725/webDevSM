@@ -95,7 +95,6 @@ function check() {
             bhs.style.backgroundColor = '#191970';
             hs.style.backgroundColor = '#595997';
         }
-
         i++
     }
 }
