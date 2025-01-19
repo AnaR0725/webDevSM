@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>School Management System</title>
+    <script type="module" src="script.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js"></script>
+</head>
+
+<body>
+    <h1>School Management System</h1>
+    <button onclick="addStudent('1', 'John Doe', 16, 'class1')">Add Student</button>
+    <button onclick="getStudent('1')">Get Student Info</button>
+    <button onclick="updateStudent('1', { age: 17, classId: 'class2' })">Update Student</button>
+    <button onclick="deleteStudent('1')">Delete Student</button>
+    <pre id="student-info"></pre>
+</body>
+
+</html>
