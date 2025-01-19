@@ -39,10 +39,10 @@ function reset() {
         },
     ]
     localStorage.schools = JSON.stringify(schools);
-    localStorage.setItem("allHeight", 600);
+    localStorage.setItem("allHeight", 150);
 }
 function check() {
-    localStorage.setItem("allHeight", 600);
+    localStorage.setItem("allHeight", 150);
     let school = null;
     if (localStorage.getItem("schools") === null) {
         reset();
@@ -58,37 +58,7 @@ function check() {
     let i = 0;
     let theHS = "";
     let thebHS = "";
-    while (i < 4) {
-        console.log(schools[i].name);
-        cO = schools[i].color1;
-        console.log(cO);
-        cT = schools[i].color2;
-        console.log(cT);
-        lo = schools[i].logo;
-        console.log(lo);
-        theHS = schools[i].name.split(' ')[0] + "HS";
-        hs = document.getElementById(theHS);
-        thebHS = "b" + schools[i].name.split(' ')[0] + "HS";
-        bhs = document.getElementById(thebHS);
-        if (cO === 'red') {
-            bhs.style.backgroundColor = '#c92727';
-            hs.style.backgroundColor = '#c27272';
-        }
-        else if (cO === 'yellow') {
-            bhs.style.backgroundColor = '#ffa500';
-            hs.style.backgroundColor = '#d8b065';
-        }
-        else if (cO === 'green') {
-            bhs.style.backgroundColor = '#6b8e23';
-            hs.style.backgroundColor = '#9bad76';
-        }
-        else if (cO === 'blue') {
-            bhs.style.backgroundColor = '#191970';
-            hs.style.backgroundColor = '#595997';
-        }
-        i++
-    }
-    let o = 4;
+    let o = 0;
     let all = 'none';
     let newheight = 0;
     while (schools.length > o) {
@@ -120,6 +90,7 @@ function check() {
         console.log("done");
         hs = document.getElementById(sId);
         bhs = document.getElementById(fId);
+        console.log(cO);
         if (cO === 'red') {
             bhs.style.backgroundColor = '#c92727';
             hs.style.backgroundColor = '#c27272';
@@ -137,12 +108,12 @@ function check() {
             hs.style.backgroundColor = '#595997';
         }
         bhs.style.color = "white";
-        o++;
         all = document.getElementById('all');
-        newheight = parseInt(localStorage.getItem("allHeight")) + 100;
+        newheight = parseInt(localStorage.getItem("allHeight")) + 150;
         localStorage.allHeight = parseInt(localStorage.getItem("allHeight")) + 100;
         console.log(newheight);
         all.style.height = newheight + 'px';
+        o++;
     }
 
 }
