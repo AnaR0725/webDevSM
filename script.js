@@ -20,7 +20,7 @@ const analytics = getAnalytics(app);
 const database = getDatabase(app);
 
 // Function to add a student to the database
-function addStudent(studentId, name, age, classId) {
+export function addStudent(studentId, name, age, classId) {
     set(ref(database, 'students/' + studentId), {
         name: name,
         age: age,
@@ -33,12 +33,12 @@ function addStudent(studentId, name, age, classId) {
 }
 
 // Function to fetch student data
-function getStudent(studentId) {
+export function getStudent(studentId) {
     const dbRef = ref(database);
     get(child(dbRef, `students/${studentId}`)).then((snapshot) => {
         if (snapshot.exists()) {
             const studentData = snapshot.val();
-            console.log(studentData);
+            console.log('Fetched student data:', studentData);
             document.getElementById('student-info').innerText = JSON.stringify(studentData, null, 2);
         } else {
             console.log('No data available');
@@ -49,7 +49,7 @@ function getStudent(studentId) {
 }
 
 // Function to update student data
-function updateStudent(studentId, updatedData) {
+export function updateStudent(studentId, updatedData) {
     update(ref(database, 'students/' + studentId), updatedData).then(() => {
         console.log('Student updated successfully');
     }).catch((error) => {
@@ -58,7 +58,7 @@ function updateStudent(studentId, updatedData) {
 }
 
 // Function to delete student data
-function deleteStudent(studentId) {
+export function deleteStudent(studentId) {
     remove(ref(database, 'students/' + studentId)).then(() => {
         console.log('Student deleted successfully');
     }).catch((error) => {
