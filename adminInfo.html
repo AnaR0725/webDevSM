@@ -5,7 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Information</title>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js"></script>
+    <script type="module" src="adinfo.js"></script>
     <link rel="stylesheet" href="adminInfo.css">
+    <link rel="icon" href="data:,">
 </head>
 
 <body id="adIn" onload="check()">
@@ -57,11 +61,23 @@
             <img src="star.png" alt="starLogo">
         </div>
         <br>
-        <button type="button" onclick="set()" id="enter">Submit</button>
+        <button type="button" onclick="setNew()" id="enter">Submit</button>
     </form>
     <button type="button" onclick="back()">&#8592 Back</button>
 
-    <script src="adinfo.js"></script>
+    <pre id="school-info"></pre>
+    <script type="module">
+        import { addSchool, getSchool, updateSchool, deleteSchool, check, setNew, back } from './adinfo.js';
+        window.addSchool = addSchool;
+        window.getSchool = getSchool;
+        window.updateSchool = updateSchool;
+        window.deleteSchool = deleteSchool;
+        window.setNew = setNew;
+        window.back = back;
+        window.onload = function () {
+            check();
+        };
+    </script>
 </body>
 
 </html>

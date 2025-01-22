@@ -69,7 +69,6 @@ export function reset() {
     const dbRef = ref(database, 'schools/');
     return get(dbRef).then((snapshot) => {
         if (snapshot.exists()) {
-            // let schools = [];
             snapshot.forEach(childSnapshot => {
                 schools.push(childSnapshot.val());
             });
@@ -78,7 +77,8 @@ export function reset() {
             localStorage.setItem("allHeight", 150);
             schools = JSON.parse(localStorage.schools);
             console.log(schools[0].name);
-            return schools;
+            window.location = "schoolManager.html";
+
         } else {
             console.log('No data');
         }
@@ -124,14 +124,6 @@ export function check() {
     // reset();
     localStorage.setItem("allHeight", 150);
     let schools = null;
-    // if (localStorage.getItem("schools") === null) {
-    //     reset();
-    // }
-    // else {
-    //     schools = JSON.parse(localStorage.schools);
-    // }
-
-    // schools = reset();            
     schools = JSON.parse(localStorage.schools);
 
     console.log(schools);

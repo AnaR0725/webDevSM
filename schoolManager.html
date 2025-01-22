@@ -21,6 +21,7 @@
 
     </div>
     <hr>
+    <button id="reset" onclick="reset()">RESET</button>
     <button id="add" onclick="adSchool()">ADD</button>
     <pre id="school-info"></pre>
     <script type="module">
@@ -31,10 +32,11 @@
         window.deleteSchool = deleteSchool;
         window.adSchool = adSchool;
         window.whichSchool = whichSchool;
+        window.reset = reset;
 
         window.onload = function () {
             check();
-            reset();
+            // reset();
         };
     </script>
 </body>
