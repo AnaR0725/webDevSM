@@ -29,7 +29,35 @@ export function addSchool(schoolId, schoolName, schoolUser, schoolPass, color1, 
         console.error('Error adding school', error);
     })
 }
+export function getSchool(schoolId) {
+    const dbRef = ref(database);
+    get(child(dbRef, 'schools/${schoolID}')).then((snapshot) => {
+        if (snapshot.exists()) {
+            const schoolData = snapshot.val();
+            console.log('Fetched school data:', schoolData);
+            document.getElementById('school-info').innerText = JSON.stringify(schoolData, null, 2);
+        } else {
+            console.log('No data available');
+        }
 
+    }).catch((error) => {
+        console.error('Error fetching school data', error);
+    });
+}
+export function updateSchool(schoolID, updatedData) {
+    update(ref(database, 'schools/' + schoolID), updatedData).then(() => {
+        console.log('School updated successfully');
+    }).catch((error) => {
+        console.error('Error updating school:', error);
+    });
+}
+export function deleteSchool(schoolID) {
+    remove(ref(database, 'schools/' + schoolID)).then(() => {
+        console.log('School deleted successfully');
+    }).catch((error) => {
+        console.error('Error deleting school:', error);
+    });
+}
 export function whichSchool(who) {
     console.log("hi");
     localStorage.setItem("school", who);
@@ -75,7 +103,7 @@ export function reset() {
 }
 export function check() {
     localStorage.setItem("allHeight", 150);
-    let school = null;
+    let schools = null;
     if (localStorage.getItem("schools") === null) {
         reset();
     }
