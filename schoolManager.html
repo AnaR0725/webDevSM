@@ -14,7 +14,7 @@
     <link rel="icon" href="data:,">
 </head>
 
-<body id="mainSM" onload="check()">
+<body id="mainSM" onload="reset()" onload="check()">
     <h1>Mega School Manager</h1>
     <hr>
     <div class="all" id="all">
@@ -31,10 +31,10 @@
         window.deleteSchool = deleteSchool;
         window.adSchool = adSchool;
         window.whichSchool = whichSchool;
-        window.reset = reset;
 
         window.onload = function () {
             check();
+            reset();
         };
     </script>
 </body>

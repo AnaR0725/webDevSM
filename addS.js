@@ -1,4 +1,69 @@
-function set() {
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-analytics.js";
+import { getDatabase, ref, set, get, child, update, remove, push } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCLxzuiu6toy7amlVaz6_J50BJfrk4c290",
+    authDomain: "webdevsm-bb45e.firebaseapp.com",
+    projectId: "webdevsm-bb45e",
+    storageBucket: "webdevsm-bb45e.firebasestorage.app",
+    messagingSenderId: "536404388124",
+    appId: "1:536404388124:web:118ac352e0a6e6687ab2d9",
+    measurementId: "G-C9GBXRL8PW"
+};
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const database = getDatabase(app);
+
+export function addSchool(schoolId, name, adUser, adPass, color1, color2, logo) {
+    set(ref(database, 'schools/' + schoolId), {
+        name: name,
+        adUser: adUser,
+        adPass: adPass,
+        color1: color1,
+        color2: color2,
+        logo: logo
+    }).then(() => {
+        console.log('School added successfully');
+    }).catch((error) => {
+        console.error('Error adding school', error);
+    })
+}
+export function getSchool(schoolId) {
+    const dbRef = ref(database);
+    get(child(dbRef, 'schools/${schoolID}')).then((snapshot) => {
+        if (snapshot.exists()) {
+            const schoolData = snapshot.val();
+            console.log('Fetched school data:', schoolData);
+            document.getElementById('school-info').innerText = JSON.stringify(schoolData, null, 2);
+        } else {
+            console.log('No data available');
+        }
+
+    }).catch((error) => {
+        console.error('Error fetching school data', error);
+    });
+}
+export function updateSchool(schoolID, updatedData) {
+    update(ref(database, 'schools/' + schoolID), updatedData).then(() => {
+        console.log('School updated successfully');
+    }).catch((error) => {
+        console.error('Error updating school:', error);
+    });
+}
+export function deleteSchool(schoolID) {
+    remove(ref(database, 'schools/' + schoolID)).then(() => {
+        console.log('School deleted successfully');
+    }).catch((error) => {
+        console.error('Error deleting school:', error);
+    });
+}
+export function back() {
+    window.location = "schoolManager.html";
+
+}
+
+export function setNew() {
     let m1 = false;
     let m2 = false;
     let schoolName = 'none';
@@ -79,6 +144,8 @@ function set() {
             console.log(colorOne);
             console.log(colorTwo);
             console.log(logo);
+            let idS = schools.length + 1;
+            addSchool(idS, schoolName, userin, passin, colorOne, colorTwo, logo);
             let newSchool = {
                 "name": schoolName,
                 "adUser": userin,
@@ -97,7 +164,8 @@ function set() {
             console.log(schools[schools.length - 1].color2);
             console.log(schools[schools.length - 1].logo);
             if (m1 === true && m2 === true) {
-                window.location = "schoolManager.html";
+                // window.location = "schoolManager.html";
+                console.log("hi");
             }
         }
     }

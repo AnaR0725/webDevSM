@@ -15,11 +15,11 @@ const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const database = getDatabase(app);
 
-export function addSchool(schoolId, schoolName, schoolUser, schoolPass, color1, color2, logo) {
+export function addSchool(schoolId, name, adUser, adPass, color1, color2, logo) {
     set(ref(database, 'schools/' + schoolId), {
-        schoolName: schoolName,
-        schoolUser: schoolUser,
-        schoolPass: schoolPass,
+        name: name,
+        adUser: adUser,
+        adPass: adPass,
         color1: color1,
         color2: color2,
         logo: logo
@@ -64,52 +64,78 @@ export function whichSchool(who) {
     window.location = "adminSI.html";
 }
 export function reset() {
-    let schools = [
-        {
-            "name": "Oakwook High School",
-            "adUser": "admin#1",
-            "adPass": "ohs1234-",
-            "color1": "green",
-            "color2": "yellow2",
-            "logo": "treeLogo",
-        },
-        {
-            "name": "Brookstone High School",
-            "adUser": "admin#2",
-            "adPass": "bhs1234-",
-            "color1": "red",
-            "color2": "green2",
-            "logo": "pawLogo",
-        },
-        {
-            "name": "Ravenswood High School",
-            "adUser": "admin#3",
-            "adPass": "rhs1234-",
-            "color1": "blue",
-            "color2": "green2",
-            "logo": "birdLogo",
-        },
-        {
-            "name": "Langford High School",
-            "adUser": "admin#4",
-            "adPass": "lhs1234-",
-            "color1": "yellow",
-            "color2": "red2",
-            "logo": "starLogo",
-        },
-    ]
+    let schools = [];
     localStorage.schools = JSON.stringify(schools);
-    localStorage.setItem("allHeight", 150);
+    const dbRef = ref(database, 'schools/');
+    return get(dbRef).then((snapshot) => {
+        if (snapshot.exists()) {
+            // let schools = [];
+            snapshot.forEach(childSnapshot => {
+                schools.push(childSnapshot.val());
+            });
+            console.log(schools);
+            localStorage.schools = JSON.stringify(schools);
+            localStorage.setItem("allHeight", 150);
+            schools = JSON.parse(localStorage.schools);
+            console.log(schools[0].name);
+            return schools;
+        } else {
+            console.log('No data');
+        }
+    }).catch((error) => {
+        console.error('Error getting data', error);
+    })
+    // let schools = [
+    //     {
+    //         "name": "Oakwook High School",
+    //         "adUser": "admin#1",
+    //         "adPass": "ohs1234-",
+    //         "color1": "green",
+    //         "color2": "yellow2",
+    //         "logo": "treeLogo",
+    //     },
+    //     {
+    //         "name": "Brookstone High School",
+    //         "adUser": "admin#2",
+    //         "adPass": "bhs1234-",
+    //         "color1": "red",
+    //         "color2": "green2",
+    //         "logo": "pawLogo",
+    //     },
+    //     {
+    //         "name": "Ravenswood High School",
+    //         "adUser": "admin#3",
+    //         "adPass": "rhs1234-",
+    //         "color1": "blue",
+    //         "color2": "green2",
+    //         "logo": "birdLogo",
+    //     },
+    //     {
+    //         "name": "Langford High School",
+    //         "adUser": "admin#4",
+    //         "adPass": "lhs1234-",
+    //         "color1": "yellow",
+    //         "color2": "red2",
+    //         "logo": "starLogo",
+    //     },
+    // ]
 }
 export function check() {
+    // reset();
     localStorage.setItem("allHeight", 150);
     let schools = null;
-    if (localStorage.getItem("schools") === null) {
-        reset();
-    }
-    else {
-        schools = JSON.parse(localStorage.schools);
-    }
+    // if (localStorage.getItem("schools") === null) {
+    //     reset();
+    // }
+    // else {
+    //     schools = JSON.parse(localStorage.schools);
+    // }
+
+    // schools = reset();            
+    schools = JSON.parse(localStorage.schools);
+
+    console.log(schools);
+    console.log(schools[1].name);
     let cO = 'none';
     let cT = 'none';
     let lo = 'none';
