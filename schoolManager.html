@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+</html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega School Manager</title>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js"></script>
+    <script type="module" src="actions.js"></script>
+    <link rel="stylesheet" href="script.css">
+    <link rel="icon" href="data:,">
+</head>
+
+<body id="mainSM" onload="check()">
+    <h1>Mega School Manager</h1>
+    <hr>
+    <div class="all" id="all">
+
+    </div>
+    <hr>
+    <button id="add" onclick="adSchool()">ADD</button>
+    <script type="module">
+        import { addSchool, getSchool, updateSchool, deleteSchool, adSchool, check, whichSchool, reset } from './action.js';
+        window.addSchool = addSchool;
+        window.getSchool = getSchool;
+        window.updateSchool = updateSchool;
+        window.deleteSchool = deleteSchool;
+        window.adSchool = adSchool;
+        window.whichSchool = whichSchool;
+        window.reset = reset;
+
+        window.onload = function () {
+            check();
+        };
+    </script>
+</body>
+
+</html>

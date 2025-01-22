@@ -1,9 +1,41 @@
-function whichSchool(who) {
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-analytics.js";
+import { getDatabase, ref, set, get, child, update, remove } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCLxzuiu6toy7amlVaz6_J50BJfrk4c290",
+    authDomain: "webdevsm-bb45e.firebaseapp.com",
+    projectId: "webdevsm-bb45e",
+    storageBucket: "webdevsm-bb45e.firebasestorage.app",
+    messagingSenderId: "536404388124",
+    appId: "1:536404388124:web:118ac352e0a6e6687ab2d9",
+    measurementId: "G-C9GBXRL8PW"
+};
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const database = getDatabase(app);
+
+export function addSchool(schoolId, schoolName, schoolUser, schoolPass, color1, color2, logo) {
+    set(ref(database, 'schools/' + schoolId), {
+        schoolName: schoolName,
+        schoolUser: schoolUser,
+        schoolPass: schoolPass,
+        color1: color1,
+        color2: color2,
+        logo: logo
+    }).then(() => {
+        console.log('School added successfully');
+    }).catch((error) => {
+        console.error('Error adding school', error);
+    })
+}
+
+export function whichSchool(who) {
     console.log("hi");
     localStorage.setItem("school", who);
     window.location = "adminSI.html";
 }
-function reset() {
+export function reset() {
     let schools = [
         {
             "name": "Oakwook High School",
@@ -41,7 +73,7 @@ function reset() {
     localStorage.schools = JSON.stringify(schools);
     localStorage.setItem("allHeight", 150);
 }
-function check() {
+export function check() {
     localStorage.setItem("allHeight", 150);
     let school = null;
     if (localStorage.getItem("schools") === null) {
@@ -118,7 +150,7 @@ function check() {
 
 }
 
-function addSchool() {
+export function adSchool() {
     console.log("hi");
     window.location = "addSchool.html";
     console.log("still Here");
