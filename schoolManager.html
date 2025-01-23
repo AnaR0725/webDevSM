@@ -26,8 +26,9 @@
     <pre id="school-info"></pre>
     <script type="module">
         import { addSchool, getSchool, updateSchool, deleteSchool, adSchool, check, whichSchool, reset } from './actions.js';
-        window.addSchool = addSchool;
+
         window.getSchool = getSchool;
+        window.addSchool = addSchool;
         window.updateSchool = updateSchool;
         window.deleteSchool = deleteSchool;
         window.adSchool = adSchool;
@@ -36,7 +37,6 @@
 
         window.onload = function () {
             check();
-            // reset();
         };
     </script>
 </body>

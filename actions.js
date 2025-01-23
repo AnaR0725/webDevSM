@@ -15,20 +15,6 @@ const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const database = getDatabase(app);
 
-export function addSchool(schoolId, name, adUser, adPass, color1, color2, logo) {
-    set(ref(database, 'schools/' + schoolId), {
-        name: name,
-        adUser: adUser,
-        adPass: adPass,
-        color1: color1,
-        color2: color2,
-        logo: logo
-    }).then(() => {
-        console.log('School added successfully');
-    }).catch((error) => {
-        console.error('Error adding school', error);
-    })
-}
 export function getSchool(schoolId) {
     const dbRef = ref(database);
     get(child(dbRef, 'schools/${schoolID}')).then((snapshot) => {
@@ -43,6 +29,20 @@ export function getSchool(schoolId) {
     }).catch((error) => {
         console.error('Error fetching school data', error);
     });
+}
+export function addSchool(schoolId, name, adUser, adPass, color1, color2, logo) {
+    set(ref(database, 'schools/' + schoolId), {
+        name: name,
+        adUser: adUser,
+        adPass: adPass,
+        color1: color1,
+        color2: color2,
+        logo: logo
+    }).then(() => {
+        console.log('School added successfully');
+    }).catch((error) => {
+        console.error('Error adding school', error);
+    })
 }
 export function updateSchool(schoolID, updatedData) {
     update(ref(database, 'schools/' + schoolID), updatedData).then(() => {
@@ -193,7 +193,6 @@ export function check() {
         all.style.height = newheight + 'px';
         o++;
     }
-
 }
 
 export function adSchool() {
