@@ -60,7 +60,6 @@ export function deleteSchool(schoolID) {
 }
 export function back() {
     window.location = "schoolManager.html";
-
 }
 
 export function setNew() {
