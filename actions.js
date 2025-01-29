@@ -61,7 +61,21 @@ export function deleteSchool(schoolID) {
 export function whichSchool(who) {
     console.log("hi");
     localStorage.setItem("school", who);
-    window.location = "adminSI.html";
+    console.log(who);
+    console.log(who.charAt(who.length - 1));
+    if (who.charAt(who.length - 1) === 'S') {
+        console.log("hi");
+        window.location = "studentSI.html";
+    }
+    else if (who.charAt(who.length - 1) === 'T') {
+        console.log("hi");
+        window.location = "teacherSI.html";
+    }
+    else if (who.charAt(who.length - 1) === 'A') {
+        console.log("hi");
+        window.location = "adminSI.html";
+    }
+
 }
 export function reset() {
     let schools = [];
@@ -159,8 +173,8 @@ export function check() {
         div.innerHTML = ` 
             <button class="sc" id="${fId}">${schoolName}</button> 
             <div class="dd-content" id="${sId}"> 
-                <a id="${stID}" class="hi" name= "${stID}" href="studentSI.html" onclick="whichSchool('OS')">Student</a> 
-                <a id="${teID}" class="hi" name="${teID}" href="teacherSI.html" onclick="whichSchool('OT')">Teacher</a> 
+                <a id="${stID}" class="hi" name= "${stID}" onclick="whichSchool('${stID}')">Student</a> 
+                <a id="${teID}" class="hi" name="${teID}" onclick="whichSchool('${teID}')">Teacher</a> 
                 <a id="${adID}" class="hi" name="${adID}" onclick="whichSchool('${adID}')">Admin</a> 
             </div> 
         `;

@@ -19,7 +19,7 @@ function passcodeprotect() {
     const userin = document.getElementById("user").value;
     const message = document.getElementById('message');
     if (userin === username && passcode === passin) {
-        window.location = "adminInfo.html";
+        window.location = "adminAll.html";
         console.log("still here");
     }
     else if (passcode === passin && userin !== username) {

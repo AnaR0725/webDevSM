@@ -13,10 +13,24 @@
 </head>
 
 <body id="adIn" onload="check()">
-    <div id="heading">
+    <header id="heading">
         <img src="" alt="" id="logoC">
-        <h1 id="head">Admin Information</h1>
-    </div>
+        <h1 id="head"></h1>
+
+        <form id="slf" action="adminInfo.html" autocomplete="on">
+            <button id="sl" type="submit">School Look</button>
+        </form>
+        <form id="asf" action="admAS.html" autocomplete="on">
+            <button id="as" type="submit">Add Student</button>
+        </form>
+        <form id="atf" action="admAT.html" autocomplete="on">
+            <button id="at" type="submit">Add Teacher</button>
+        </form>
+        <form id="backf" action="adminSI.html" autocomplete="on">
+            <button id="back" type="submit">&#8592 Back</button>
+        </form>
+        <script src="allAdd.js"></script>
+    </header>
     <form action="" id="formT">
         <br>
         <div class="color#1">
@@ -63,7 +77,7 @@
         <br>
         <button type="button" onclick="setNew()" id="enter">Submit</button>
     </form>
-    <button type="button" onclick="back()">&#8592 Back</button>
+    <!-- <button type="button" onclick="back()">&#8592 Back</button> -->
 
     <pre id="school-info"></pre>
     <script type="module">
