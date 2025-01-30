@@ -34,20 +34,21 @@
     <form action="" id="formT">
         <div id="name">
             <Label for="name">Enter Teacher's Full Name:</Label>
-            <input type="text" id="name" name="name" required>
+            <input type="text" id="nameT" name="name" required>
         </div>
         <div id="user">
             <Label for="user">Enter Username:</Label>
-            <input type="text" id="user" name="user" required>
+            <input type="text" id="userT" name="user" required>
         </div>
         <div id="pass">
             <Label for="pass">Enter Password:</Label>
-            <input type="password" id="pass" name="pass" required>
+            <input type="password" id="passT" name="pass" required>
         </div>
         <button type="button" id="submit" onclick="enterTea()">Submit</button>
+        <p id="message"></p>
     </form>
 
-    <pre id="school-info"></pre>
+    <pre id="teacher-info"></pre>
     <script type="module">
         import { addTeacher, getTeacher, updateTeacher, deleteTeacher, check, goAll, enterTea } from './teachAdd.js';
         window.addTeacher = addTeacher;

@@ -5,7 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teacher Sign In</title>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js"></script>
+    <script type="module" src="teaSI.js"></script>
     <link rel="stylesheet" href="signIn.css">
+    <link rel="icon" href="data:,">
 </head>
 
 <body id="teaSI" onload="pract()">
@@ -26,11 +30,23 @@
     <p id="message"></p>
 
     <form action="schoolManager.html">
-        <button type="submit">&#8592 Back</button>
+        <button type="submit" onclick="check()">&#8592 Back</button>
     </form>
     <hr>
 
-    <script src="teaSI.js"></script>
+
+    <pre id="teacher-info"></pre>
+    <script type="module">
+        import { addTeacher, getTeacher, updateTeacher, deleteTeacher, check, pract } from './teaSI.js';
+        window.addTeacher = addTeacher;
+        window.getTeacher = getTeacher;
+        window.updateTeacher = updateTeacher;
+        window.deleteTeacher = deleteTeacher;
+        window.check = check;
+        window.onload = function () {
+            pract();
+        };
+    </script>
 </body>
 
 </html>

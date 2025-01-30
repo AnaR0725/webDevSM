@@ -15,11 +15,12 @@ const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const database = getDatabase(app);
 
-export function addTeacher(teacherId, name, teUser, tePass) {
+export function addTeacher(teacherId, name, teUser, tePass, schoolName) {
     set(ref(database, 'teachers/' + teacherId), {
         name: name,
         teUser: teUser,
-        tePass: tePass
+        tePass: tePass,
+        schoolName: schoolName
     }).then(() => {
         console.log('Teacher added successfully');
     }).catch((error) => {
@@ -28,7 +29,7 @@ export function addTeacher(teacherId, name, teUser, tePass) {
 }
 export function getTeacher(teacherId) {
     const dbRef = ref(database);
-    get(child(dbRef, 'teachers/${teacherID}')).then((snapshot) => {
+    get(child(dbRef, 'teachers/${teacherId}')).then((snapshot) => {
         if (snapshot.exists()) {
             const teacherData = snapshot.val();
             console.log('Fetched teacher data:', teacherData);
@@ -41,15 +42,15 @@ export function getTeacher(teacherId) {
         console.error('Error fetching teacher data', error);
     });
 }
-export function updateTeacher(teacherID, updatedData) {
-    update(ref(database, 'teachers/' + teacherID), updatedData).then(() => {
+export function updateTeacher(teacherId, updatedData) {
+    update(ref(database, 'teachers/' + teacherId), updatedData).then(() => {
         console.log('teacher updated successfully');
     }).catch((error) => {
         console.error('Error updating teacher:', error);
     });
 }
-export function deleteTeacher(teacherID) {
-    remove(ref(database, 'teachers/' + teacherID)).then(() => {
+export function deleteTeacher(teacherId) {
+    remove(ref(database, 'teachers/' + teacherId)).then(() => {
         console.log('teacher deleted successfully');
     }).catch((error) => {
         console.error('Error deleting teacher:', error);
@@ -57,10 +58,56 @@ export function deleteTeacher(teacherID) {
 }
 export function enterTea() {
     console.log("hi");
-    const nameT = document.getElementById('name');
-    const userT = document.getElementById('user');
-    const passT = document.getElementById('pass');
-    addTeacher(0, nameT, userT, passT);
+    let val = localStorage.getItem("school");
+    let schools = JSON.parse(localStorage.schools);
+    let schoolName = val.substring(0, val.length - 1);
+    let teachers = JSON.parse(localStorage.teachers);
+    const mess = document.getElementById("message");
+    const nameT = document.getElementById("nameT").value;
+    const userT = document.getElementById("userT").value;
+    const passT = document.getElementById("passT").value;
+    console.log(nameT);
+    console.log(userT);
+    console.log(passT);
+    const letters = /[a-zA-Z]/;
+    const numbers = /[0-9]/;
+    let x = 0;
+    let good = true;
+    while (x < teachers.length) {
+        if (teachers[x].name === nameT && teachers[x].schoolName == schoolName) {
+            mess.textContent = 'Teacher name already taken';
+            mess.style.color = 'red';
+            good = false;
+            break;
+        }
+        x++;
+    }
+
+    if (good === true) {
+        x = 0;
+        while (x < teachers.length) {
+            if (teachers[x].teUser === userT && teachers[x].tePass == passT) {
+                mess.textContent = 'Password and Username already taken';
+                mess.style.color = 'red';
+                good = false;
+                break;
+            }
+            x++;
+        }
+        if (good === true) {
+            if (passT.length >= 8 && passT.includes('-') && letters.test(passT) && numbers.test(passT)) {
+                mess.textContent = 'Password good';
+                mess.style.color = 'green';
+                addTeacher(teachers.length + 1, nameT, userT, passT, schoolName);
+                window.location = "admAT.html";
+            }
+            else {
+                mess.textContent = 'Password requires: 8 characters, letters, numbers, and - symbol';
+                mess.style.color = 'red';
+            }
+
+        }
+    }
 }
 export function check() {
     let val = localStorage.getItem("school");
@@ -593,6 +640,26 @@ export function check() {
         }
     }
     ologoC.style.padding = "7px 7px 10px 7px";
+    let teachers = [];
+    localStorage.teachers = JSON.stringify(teachers);
+    const dbRef = ref(database, 'teachers/');
+    return get(dbRef).then((snapshot) => {
+        if (snapshot.exists()) {
+            snapshot.forEach(childSnapshot => {
+                teachers.push(childSnapshot.val());
+            });
+            console.log(teachers);
+            localStorage.teachers = JSON.stringify(teachers);
+            teachers = JSON.parse(localStorage.teachers);
+            console.log(teachers[0].name);
+            // window.location = "schoolManager.html";
+
+        } else {
+            console.log('No data');
+        }
+    }).catch((error) => {
+        console.error('Error getting data', error);
+    })
 }
 export function goAll() {
     window.location = "adminAll.html";
