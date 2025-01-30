@@ -23,25 +23,33 @@ function check() {
         i++;
     }
     const sn = document.getElementById('head');
-
+    const adHead = document.getElementById('heading');
     sn.textContent = name;
     if (cO === 'red') {
         adIn.style.backgroundColor = '#c92727';
+        adHead.style.backgroundColor = '#c27272';
     }
     else if (cO === 'yellow') {
         adIn.style.backgroundColor = '#ffa500';
+        adHead.style.backgroundColor = '#d8b065';
     }
     else if (cO === 'green') {
         adIn.style.backgroundColor = '#6b8e23';
+        adHead.style.backgroundColor = '#9bad76';
     }
     else if (cO === 'blue') {
         adIn.style.backgroundColor = '#191970';
+        adHead.style.backgroundColor = '#595997';
     }
 
     const sl = document.getElementById('sl');
     const as = document.getElementById('as');
     const at = document.getElementById('at');
     const back = document.getElementById('back');
+    sl.style.margin = "25px 7px 10px 7px";
+    as.style.margin = "25px 7px 10px 7px";
+    at.style.margin = "25px 7px 10px 7px";
+    back.style.margin = "25px 7px 10px 7px";
 
     if (cT === 'red2') {
         sl.style.backgroundColor = '#c92727';
@@ -518,5 +526,5 @@ function check() {
             }
         }
     }
-    ologoC.style.padding = "7px 7px 10px 0px";
+    ologoC.style.padding = "7px 7px 10px 7px";
 }

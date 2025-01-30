@@ -69,12 +69,8 @@ export function check() {
     let cT = 'none';
     let lo = 'none';
     let i = 0;
-
-    const slf = document.getElementById('slf');
-    const asf = document.getElementById('asf');
-    const atf = document.getElementById('atf');
-    const backf = document.getElementById('backf');
-
+    const tform = document.getElementById('formT');
+    tform.style.backgroundColor = 'white';
     while (schools.length > i) {
         if (val.includes(schools[i].name.split(' ')[0])) {
             name = schools[i].name;
@@ -89,34 +85,23 @@ export function check() {
         }
         i++;
     }
+    const adHead = document.getElementById('heading');
+
     if (cO === 'red') {
         adIn.style.backgroundColor = '#c92727';
-        slf.style.backgroundColor = '#c92727';
-        // adjust form height and width
-        asf.style.backgroundColor = '#c92727';
-        atf.style.backgroundColor = '#c92727';
-        backf.style.backgroundColor = '#c92727';
+        adHead.style.backgroundColor = '#c27272';
     }
     else if (cO === 'yellow') {
         adIn.style.backgroundColor = '#ffa500';
-        slf.style.backgroundColor = '#ffa500';
-        asf.style.backgroundColor = '#ffa500';
-        atf.style.backgroundColor = '#ffa500';
-        backf.style.backgroundColor = '#ffa500';
+        adHead.style.backgroundColor = '#d8b065';
     }
     else if (cO === 'green') {
         adIn.style.backgroundColor = '#6b8e23';
-        slf.style.backgroundColor = '#6b8e23';
-        asf.style.backgroundColor = '#6b8e23';
-        atf.style.backgroundColor = '#6b8e23';
-        backf.style.backgroundColor = '#6b8e23';
+        adHead.style.backgroundColor = '#9bad76';
     }
     else if (cO === 'blue') {
         adIn.style.backgroundColor = '#191970';
-        slf.style.backgroundColor = '#191970';
-        asf.style.backgroundColor = '#191970';
-        atf.style.backgroundColor = '#191970';
-        backf.style.backgroundColor = '#191970';
+        adHead.style.backgroundColor = '#595997';
     }
     const sn = document.getElementById('head');
 
@@ -125,6 +110,10 @@ export function check() {
     const as = document.getElementById('as');
     const at = document.getElementById('at');
     const back = document.getElementById('back');
+    sl.style.margin = "25px 7px 10px 7px";
+    as.style.margin = "25px 7px 10px 7px";
+    at.style.margin = "25px 7px 10px 7px";
+    back.style.margin = "25px 7px 10px 7px";
     sl.style.height = '60px';
     sl.style.width = '100px';
     as.style.height = '60px';
@@ -609,11 +598,14 @@ export function check() {
             }
         }
     }
-    ologoC.style.padding = "0px 7px 10px 0px";
+    ologoC.style.padding = "7px 7px 10px 7px";
 
 }
 export function back() {
     window.location = "adminSI.html";
+}
+export function goAll() {
+    window.location = "adminAll.html";
 }
 export function setNew() {
     let val = localStorage.getItem("school");
@@ -689,7 +681,6 @@ export function setNew() {
     if (ocolorOne === 'red') {
         adIn.style.backgroundColor = '#c92727';
         adHead.style.backgroundColor = '#c27272';
-        adHead.style.width = '1000px';
     }
     else if (ocolorOne === 'yellow') {
         adIn.style.backgroundColor = '#ffa500';
@@ -707,26 +698,29 @@ export function setNew() {
     const as = document.getElementById('as');
     const at = document.getElementById('at');
     const back = document.getElementById('back');
-
-    if (color2 === 'red2') {
+    sl.style.margin = "25px 7px 25px 7px";
+    as.style.margin = "25px 7px 25px 7px";
+    at.style.margin = "25px 7px 25px 7px";
+    back.style.margin = "25px 7px 25px 7px";
+    if (ocolorTwo === 'red2') {
         sl.style.backgroundColor = '#c92727';
         as.style.backgroundColor = '#c92727';
         at.style.backgroundColor = '#c92727';
         back.style.backgroundColor = '#c92727';
     }
-    else if (color2 === 'yellow2') {
+    else if (ocolorTwo === 'yellow2') {
         sl.style.backgroundColor = '#ffa500';
         as.style.backgroundColor = '#ffa500';
         at.style.backgroundColor = '#ffa500';
         back.style.backgroundColor = '#ffa500';
     }
-    else if (color2 === 'green2') {
+    else if (ocolorTwo === 'green2') {
         sl.style.backgroundColor = '#6b8e23';
         as.style.backgroundColor = '#6b8e23';
         at.style.backgroundColor = '#6b8e23';
         back.style.backgroundColor = '#6b8e23';
     }
-    else if (color2 === 'blue2') {
+    else if (ocolorTwo === 'blue2') {
         sl.style.backgroundColor = '#191970';
         as.style.backgroundColor = '#191970';
         at.style.backgroundColor = '#191970';
@@ -1183,6 +1177,6 @@ export function setNew() {
             }
         }
     }
-    ologoC.style.padding = "0px 7px 10px 0px";
+    ologoC.style.padding = "7px 7px 10px 7px";
 
 }

@@ -15,7 +15,7 @@
 <body id="adIn" onload="check()">
     <header id="heading">
         <img src="" alt="" id="logoC">
-        <h1 id="head"></h1>
+        <h1 id="head" onclick="goAll()"></h1>
 
         <form id="slf" action="adminInfo.html" autocomplete="on">
             <button id="sl" type="submit">School Look</button>
@@ -81,13 +81,14 @@
 
     <pre id="school-info"></pre>
     <script type="module">
-        import { addSchool, getSchool, updateSchool, deleteSchool, check, setNew, back } from './adinfo.js';
+        import { addSchool, getSchool, updateSchool, deleteSchool, check, setNew, back, goAll } from './adinfo.js';
         window.addSchool = addSchool;
         window.getSchool = getSchool;
         window.updateSchool = updateSchool;
         window.deleteSchool = deleteSchool;
         window.setNew = setNew;
         window.back = back;
+        window.goAll = goAll;
         window.onload = function () {
             check();
         };
