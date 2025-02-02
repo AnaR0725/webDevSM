@@ -574,6 +574,21 @@ export function pract() {
 export function check() {
     let teachers = [];
     teachers = JSON.parse(localStorage.teachers);
-
+    const user = document.getElementById("userS").value;
+    const pass = document.getElementById("passS").value;
+    const message = document.getElementById("message");
+    let x = 0;
+    while (x < teachers.length) {
+        if (teachers[x].tePass === pass && teachers[x].teUser === user) {
+            localStorage.setItem("teacher", teachers[x].name + ", " + teachers[x].tePass + ", " + teachers[x].teUser + ", " + teachers[x].schoolName);
+            let messss = localStorage.getItem("teacher");
+            console.log(messss);
+            window.location = "teacherInfo.html";
+            break;
+        }
+        x++;
+    }
+    message.textContent = "Password and/or Username incorrect";
+    message.style.color = 'red';
 }
 

@@ -5,10 +5,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teacher Information</title>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js"></script>
+    <script type="module" src="teachInfo.js"></script>
+    <link rel="stylesheet" href="teachInfo.css">
+    <link rel="icon" href="data:,">
 </head>
 
-<body>
+<body id="bod" onload="check()">
     <h1>Teacher Information</h1>
+    <p id="message"></p>
+
+    <pre id="teacher-info"></pre>
+    <script type="module">
+        import { addTeacher, getTeacher, updateTeacher, deleteTeacher, check } from './teachInfo.js';
+        window.addTeacher = addTeacher;
+        window.getTeacher = getTeacher;
+        window.updateTeacher = updateTeacher;
+        window.deleteTeacher = deleteTeacher;
+        window.onload = function () {
+            check();
+        };
+    </script>
 </body>
 
 </html>
