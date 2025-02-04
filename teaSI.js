@@ -58,6 +58,10 @@ export function deleteTeacher(teacherId) {
 }
 
 export function pract() {
+    const user = document.getElementById("userS").value;
+    const pass = document.getElementById("passS").value;
+    console.log(user);
+    console.log(pass);
     console.log("hi");
     const message = document.getElementById('message');
     const adSI = document.getElementById('teaSI');
@@ -549,6 +553,8 @@ export function pract() {
         }
     }
     ologoC.style.padding = "0px 7px 10px 0px";
+    console.log(user);
+    console.log(pass);
     let teachers = [];
     localStorage.teachers = JSON.stringify(teachers);
     const dbRef = ref(database, 'teachers/');
