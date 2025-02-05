@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js"></script>
+    <script type="module" src="courAdd.js"></script>
+    <link rel="stylesheet" href="courAdd.css">
+    <link rel="icon" href="data:,">
+</head>
+
+<body id="adIn" onload="check()">
+
+    <header id="heading">
+        <img src="" alt="" id="logoC">
+        <h1 id="head" onclick="goAll()"></h1>
+
+        <form action="adminInfo.html" autocomplete="on">
+            <button id="sl" type="submit">School Look</button>
+        </form>
+        <form action="admAS.html" autocomplete="on">
+            <button id="as" type="submit">Add Student</button>
+        </form>
+        <form action="admAT.html" autocomplete="on">
+            <button id="at" type="submit">Add Teacher</button>
+        </form>
+        <form action="admAC.html" autocomplete="on">
+            <button id="ac" type="submit">Add Course</button>
+        </form>
+        <form action="adminSI.html" autocomplete="on">
+            <button id="back" type="submit">&#8592 Back</button>
+        </form>
+    </header>
+    <form action="" id="formT">
+        <div id="name">
+            <Label for="name">Enter Course Name:</Label>
+            <input type="text" id="nameT" name="name" required>
+        </div>
+        <div id="user">
+            <Label for="user">Choose Teacher</Label>
+
+        </div>
+        <div id="pass">
+            <Label for="pass">Choose Students</Label>
+
+        </div>
+        <button type="button" id="submit" onclick="enterTea()">Submit</button>
+        <p id="message"></p>
+    </form>
+
+    <pre id="course-info"></pre>
+    <script type="module">
+        import { addCourse, getCourse, updateCourse, deleteCourse, check, goAll, enterStu } from './courAdd.js';
+        window.addCourse = addCourse;
+        window.getCourse = getCourse;
+        window.updateCourse = updateCourse;
+        window.deleteCourse = deleteCourse;
+        window.goAll = goAll;
+        window.enterTea = enterStu;
+        window.onload = function () {
+            check();
+        };
+    </script>
+</body>
+
+</html>

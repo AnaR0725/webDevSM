@@ -1,0 +1,16 @@
+header {
+    display: flex;
+    flex-direction: row;
+    /* justify-content: space-between; */
+}
+
+h1 {
+    font-size: xx-large;
+}
+
+button {
+    display: inline-block;
+    height: 60px;
+    width: 100px;
+    text-align: center;
+}

@@ -5,23 +5,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Sign In</title>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js"></script>
+    <script type="module" src="stuSI.js"></script>
     <link rel="stylesheet" href="signIn.css">
+    <link rel="icon" href="data:,">
 </head>
 
 <body id="stuSI" onload="pract()">
     <img src="" alt="" id="logoC">
-    <h1>Students Sign In</h1>
+    <h1>Student Sign In</h1>
     <hr>
-    <form class="form" action="studentInfo.html">
+    <form class="form" action="StudentInfo.html">
         <div class="user">
             <label for="user">Enter your username:</label>
-            <input id="user" type="text" placeholder="username" name="username" autocomplete="on" required>
+            <input id="userS" type="text" placeholder="username" name="username" autocomplete="on" required>
         </div>
         <div class="pass">
             <label for="pass">Enter your password:</label>
-            <input id="pass" type="password" placeholder="password" name="password" autocomplete="off" required>
+            <input id="passS" type="password" placeholder="password" name="password" autocomplete="off" required>
         </div>
-        <button type="submit">Submit</button>
+        <button type="button" onclick="check()">Submit</button>
     </form>
     <p id="message"></p>
 
@@ -30,7 +34,19 @@
     </form>
     <hr>
 
-    <script src="stuSI.js"></script>
+
+    <pre id="Student-info"></pre>
+    <script type="module">
+        import { addStudent, getStudent, updateStudent, deleteStudent, check, pract } from './stuSI.js';
+        window.addStudent = addStudent;
+        window.getStudent = getStudent;
+        window.updateStudent = updateStudent;
+        window.deleteStudent = deleteStudent;
+        window.check = check;
+        window.onload = function () {
+            pract();
+        };
+    </script>
 </body>
 
 </html>

@@ -45,34 +45,40 @@ function check() {
     const sl = document.getElementById('sl');
     const as = document.getElementById('as');
     const at = document.getElementById('at');
+    const ac = document.getElementById('ac');
     const back = document.getElementById('back');
     sl.style.margin = "25px 7px 10px 7px";
     as.style.margin = "25px 7px 10px 7px";
     at.style.margin = "25px 7px 10px 7px";
+    ac.style.margin = "25px 7px 10px 7px";
     back.style.margin = "25px 7px 10px 7px";
 
     if (cT === 'red2') {
         sl.style.backgroundColor = '#c92727';
         as.style.backgroundColor = '#c92727';
         at.style.backgroundColor = '#c92727';
+        ac.style.backgroundColor = '#c92727';
         back.style.backgroundColor = '#c92727';
     }
     else if (cT === 'yellow2') {
         sl.style.backgroundColor = '#ffa500';
         as.style.backgroundColor = '#ffa500';
         at.style.backgroundColor = '#ffa500';
+        ac.style.backgroundColor = '#ffa500';
         back.style.backgroundColor = '#ffa500';
     }
     else if (cT === 'green2') {
         sl.style.backgroundColor = '#6b8e23';
         as.style.backgroundColor = '#6b8e23';
         at.style.backgroundColor = '#6b8e23';
+        ac.style.backgroundColor = '#6b8e23';
         back.style.backgroundColor = '#6b8e23';
     }
     else if (cT === 'blue2') {
         sl.style.backgroundColor = '#191970';
         as.style.backgroundColor = '#191970';
         at.style.backgroundColor = '#191970';
+        ac.style.backgroundColor = '#191970';
         back.style.backgroundColor = '#191970';
     }
     const ologoC = document.getElementById('logoC');

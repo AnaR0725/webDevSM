@@ -1,4 +1,67 @@
-function pract() {
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-analytics.js";
+import { getDatabase, ref, set, get, child, update, remove, push } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCLxzuiu6toy7amlVaz6_J50BJfrk4c290",
+    authDomain: "webdevsm-bb45e.firebaseapp.com",
+    projectId: "webdevsm-bb45e",
+    storageBucket: "webdevsm-bb45e.firebasestorage.app",
+    messagingSenderId: "536404388124",
+    appId: "1:536404388124:web:118ac352e0a6e6687ab2d9",
+    measurementId: "G-C9GBXRL8PW"
+};
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const database = getDatabase(app);
+
+export function addStudent(studentId, name, stUser, stPass, schoolName) {
+    set(ref(database, 'students/' + studentId), {
+        name: name,
+        stUser: stUser,
+        stPass: stPass,
+        schoolName: schoolName
+    }).then(() => {
+        console.log('Student added successfully');
+    }).catch((error) => {
+        console.error('Error adding Student', error);
+    })
+}
+export function getStudent(studentId) {
+    const dbRef = ref(database);
+    get(child(dbRef, 'students/${studentId}')).then((snapshot) => {
+        if (snapshot.exists()) {
+            const StudentData = snapshot.val();
+            console.log('Fetched Student data:', StudentData);
+            document.getElementById('Student-info').innerText = JSON.stringify(StudentData, null, 2);
+        } else {
+            console.log('No data available');
+        }
+
+    }).catch((error) => {
+        console.error('Error fetching Student data', error);
+    });
+}
+export function updateStudent(studentId, updatedData) {
+    update(ref(database, 'students/' + studentId), updatedData).then(() => {
+        console.log('Student updated successfully');
+    }).catch((error) => {
+        console.error('Error updating Student:', error);
+    });
+}
+export function deleteStudent(studentId) {
+    remove(ref(database, 'students/' + studentId)).then(() => {
+        console.log('Student deleted successfully');
+    }).catch((error) => {
+        console.error('Error deleting Student:', error);
+    });
+}
+
+export function pract() {
+    const user = document.getElementById("userS").value;
+    const pass = document.getElementById("passS").value;
+    console.log(user);
+    console.log(pass);
     console.log("hi");
     const message = document.getElementById('message');
     const adSI = document.getElementById('stuSI');
@@ -490,5 +553,48 @@ function pract() {
         }
     }
     ologoC.style.padding = "0px 7px 10px 0px";
+    console.log(user);
+    console.log(pass);
+    let students = [];
+    localStorage.students = JSON.stringify(students);
+    const dbRef = ref(database, 'students/');
+    return get(dbRef).then((snapshot) => {
+        if (snapshot.exists()) {
+            snapshot.forEach(childSnapshot => {
+                students.push(childSnapshot.val());
+            });
+            console.log(students);
+            localStorage.students = JSON.stringify(students);
+            students = JSON.parse(localStorage.students);
+            console.log(students[0].name);
+
+        } else {
+            console.log('No data');
+        }
+    }).catch((error) => {
+        console.error('Error getting data', error);
+    })
 
 }
+
+export function check() {
+    let students = [];
+    students = JSON.parse(localStorage.students);
+    const user = document.getElementById("userS").value;
+    const pass = document.getElementById("passS").value;
+    const message = document.getElementById("message");
+    let x = 0;
+    while (x < students.length) {
+        if (students[x].stPass === pass && students[x].stUser === user) {
+            localStorage.setItem("Student", students[x].name + ", " + students[x].stPass + ", " + students[x].stUser + ", " + students[x].schoolName);
+            let messss = localStorage.getItem("Student");
+            console.log(messss);
+            window.location = "StudentInfo.html";
+            break;
+        }
+        x++;
+    }
+    message.textContent = "Password and/or Username incorrect";
+    message.style.color = 'red';
+}
+

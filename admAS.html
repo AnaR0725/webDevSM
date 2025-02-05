@@ -5,10 +5,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js"></script>
+    <script type="module" src="studAdd.js"></script>
+    <link rel="stylesheet" href="studAdd.css">
+    <link rel="icon" href="data:,">
 </head>
 
-<body>
-    <H1>Add Student</H1>
+<body id="adIn" onload="check()">
+
+    <header id="heading">
+        <img src="" alt="" id="logoC">
+        <h1 id="head" onclick="goAll()"></h1>
+
+        <form action="adminInfo.html" autocomplete="on">
+            <button id="sl" type="submit">School Look</button>
+        </form>
+        <form action="admAS.html" autocomplete="on">
+            <button id="as" type="submit">Add Student</button>
+        </form>
+        <form action="admAT.html" autocomplete="on">
+            <button id="at" type="submit">Add Teacher</button>
+        </form>
+        <form action="admAC.html" autocomplete="on">
+            <button id="ac" type="submit">Add Course</button>
+        </form>
+        <form action="adminSI.html" autocomplete="on">
+            <button id="back" type="submit">&#8592 Back</button>
+        </form>
+    </header>
+    <form action="" id="formT">
+        <div id="name">
+            <Label for="name">Enter Student's Full Name:</Label>
+            <input type="text" id="nameT" name="name" required>
+        </div>
+        <div id="user">
+            <Label for="user">Enter Username:</Label>
+            <input type="text" id="userT" name="user" required>
+        </div>
+        <div id="pass">
+            <Label for="pass">Enter Password:</Label>
+            <input type="password" id="passT" name="pass" required>
+        </div>
+        <button type="button" id="submit" onclick="enterTea()">Submit</button>
+        <p id="message"></p>
+    </form>
+
+    <pre id="student-info"></pre>
+    <script type="module">
+        import { addStudent, getStudent, updateStudent, deleteStudent, check, goAll, enterStu } from './studAdd.js';
+        window.addStudent = addStudent;
+        window.getStudent = getStudent;
+        window.updateStudent = updateStudent;
+        window.deleteStudent = deleteStudent;
+        window.goAll = goAll;
+        window.enterTea = enterStu;
+        window.onload = function () {
+            check();
+        };
+    </script>
 </body>
 
 </html>
