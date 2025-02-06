@@ -17,6 +17,7 @@ const database = getDatabase(app);
 
 export function addTeacher(teacherId, name, teUser, tePass, schoolName) {
     set(ref(database, 'teachers/' + teacherId), {
+        teacherId: teacherId,
         name: name,
         teUser: teUser,
         tePass: tePass,

@@ -48,18 +48,23 @@
             <input type="password" id="passT" name="pass" required>
         </div>
         <button type="button" id="submit" onclick="enterTea()">Submit</button>
+        <button type="button" id="del" onclick="listT()">Delete</button>
         <p id="message"></p>
+
+
     </form>
 
     <pre id="teacher-info"></pre>
     <script type="module">
-        import { addTeacher, getTeacher, updateTeacher, deleteTeacher, check, goAll, enterTea } from './teachAdd.js';
+        import { addTeacher, getTeacher, updateTeacher, deleteTeacher, check, goAll, enterTea, listT, deletE } from './teachAdd.js';
         window.addTeacher = addTeacher;
         window.getTeacher = getTeacher;
         window.updateTeacher = updateTeacher;
         window.deleteTeacher = deleteTeacher;
         window.goAll = goAll;
         window.enterTea = enterTea;
+        window.listT = listT;
+        window.deletE = deletE;
         window.onload = function () {
             check();
         };
