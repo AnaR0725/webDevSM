@@ -56,7 +56,90 @@ export function deleteCourse(courseId) {
         console.error('Error deleting Course:', error);
     });
 }
-export function enterStu() {
+export function addStudent(studentId, name, stUser, stPass, schoolName) {
+    set(ref(database, 'students/' + studentId), {
+        name: name,
+        stUser: stUser,
+        stPass: stPass,
+        schoolName: schoolName
+    }).then(() => {
+        console.log('Student added successfully');
+    }).catch((error) => {
+        console.error('Error adding Student', error);
+    })
+}
+export function getStudent(studentId) {
+    const dbRef = ref(database);
+    get(child(dbRef, 'students/${studentId}')).then((snapshot) => {
+        if (snapshot.exists()) {
+            const StudentData = snapshot.val();
+            console.log('Fetched Student data:', StudentData);
+            document.getElementById('Student-info').innerText = JSON.stringify(StudentData, null, 2);
+        } else {
+            console.log('No data available');
+        }
+
+    }).catch((error) => {
+        console.error('Error fetching Student data', error);
+    });
+}
+export function updateStudent(studentId, updatedData) {
+    update(ref(database, 'students/' + studentId), updatedData).then(() => {
+        console.log('Student updated successfully');
+    }).catch((error) => {
+        console.error('Error updating Student:', error);
+    });
+}
+export function deleteStudent(studentId) {
+    remove(ref(database, 'students/' + studentId)).then(() => {
+        console.log('Student deleted successfully');
+    }).catch((error) => {
+        console.error('Error deleting Student:', error);
+    });
+}
+export function addTeacher(teacherId, name, teUser, tePass, schoolName) {
+    set(ref(database, 'teachers/' + teacherId), {
+        // teacherId: teacherId,
+        name: name,
+        teUser: teUser,
+        tePass: tePass,
+        schoolName: schoolName
+    }).then(() => {
+        console.log('Teacher added successfully');
+    }).catch((error) => {
+        console.error('Error adding teacher', error);
+    })
+}
+export function getTeacher(teacherId) {
+    const dbRef = ref(database);
+    get(child(dbRef, 'teachers/${teacherId}')).then((snapshot) => {
+        if (snapshot.exists()) {
+            const teacherData = snapshot.val();
+            console.log('Fetched teacher data:', teacherData);
+            document.getElementById('teacher-info').innerText = JSON.stringify(teacherData, null, 2);
+        } else {
+            console.log('No data available');
+        }
+
+    }).catch((error) => {
+        console.error('Error fetching teacher data', error);
+    });
+}
+export function updateTeacher(teacherId, updatedData) {
+    update(ref(database, 'teachers/' + teacherId), updatedData).then(() => {
+        console.log('teacher updated successfully');
+    }).catch((error) => {
+        console.error('Error updating teacher:', error);
+    });
+}
+export function deleteTeacher(teacherId) {
+    remove(ref(database, 'teachers/' + teacherId)).then(() => {
+        console.log('teacher deleted successfully');
+    }).catch((error) => {
+        console.error('Error deleting teacher:', error);
+    });
+}
+export function enterCou() {
     console.log("hi");
     let val = localStorage.getItem("school");
     let schools = JSON.parse(localStorage.schools);
@@ -83,31 +166,6 @@ export function enterStu() {
         x++;
     }
 
-    // if (good === true) {
-    //     x = 0;
-    //     while (x < courses.length) {
-    //         if (courses[x].coTeach === userT && courses[x].coStuds == passT) {
-    //             mess.textContent = 'Password and Username already taken';
-    //             mess.style.color = 'red';
-    //             good = false;
-    //             break;
-    //         }
-    //         x++;
-    //     }
-    //     if (good === true) {
-    //         if (passT.length >= 8 && passT.includes('-') && letters.test(passT) && numbers.test(passT)) {
-    //             mess.textContent = 'Password good';
-    //             mess.style.color = 'green';
-    //             addCourse(courses.length + 1, nameT, userT, passT, schoolName);
-    //             window.location = "admAT.html";
-    //         }
-    //         else {
-    //             mess.textContent = 'Password requires: 8 characters, letters, numbers, and - symbol';
-    //             mess.style.color = 'red';
-    //         }
-
-    //     }
-    // }
 }
 export function check() {
     let val = localStorage.getItem("school");
@@ -646,10 +704,13 @@ export function check() {
         }
     }
     ologoC.style.padding = "7px 7px 10px 7px";
+    localStorage.setItem("didDelS", "do");
+    localStorage.setItem("didDelT", "do");
     let courses = [];
     localStorage.courses = JSON.stringify(courses);
     const dbRef = ref(database, 'courses/');
     return get(dbRef).then((snapshot) => {
+
         if (snapshot.exists()) {
             snapshot.forEach(childSnapshot => {
                 courses.push(childSnapshot.val());
@@ -658,14 +719,76 @@ export function check() {
             localStorage.courses = JSON.stringify(courses);
             courses = JSON.parse(localStorage.courses);
             console.log(courses[0].name);
-            // window.location = "schoolManager.html";
-
         } else {
             console.log('No data');
         }
+
     }).catch((error) => {
         console.error('Error getting data', error);
     })
+}
+export function stuCheck() {
+    const doneItS = localStorage.getItem("didDelS");
+    console.log(doneItS);
+    if (doneItS === "do") {
+        localStorage.didDelS = "no";
+        let students = [];
+        localStorage.students = JSON.stringify(students);
+        const dbRef = ref(database, 'students/');
+        return get(dbRef).then((snapshot) => {
+            if (snapshot.exists()) {
+                snapshot.forEach(childSnapshot => {
+                    students.push(childSnapshot.val());
+                });
+                console.log(students);
+                localStorage.students = JSON.stringify(students);
+                students = JSON.parse(localStorage.students);
+            } else {
+                console.log('No data');
+            }
+        }).catch((error) => {
+            console.error('Error getting data', error);
+        })
+    }
+    else if (doneItS === "no") {
+        localStorage.didDelS = "do";
+        console.log("good");
+        let students = JSON.parse(localStorage.students);
+        console.log(students);
+    }
+}
+export function teaCheck() {
+    const doneItT = localStorage.getItem("didDelT");
+    console.log(doneItT);
+    if (doneItT === "do") {
+        localStorage.didDelT = "no";
+        let teachers = [];
+        localStorage.teachers = JSON.stringify(teachers);
+        const dbRef = ref(database, 'teachers/');
+        return get(dbRef).then((snapshot) => {
+            if (snapshot.exists()) {
+                snapshot.forEach(childSnapshot => {
+                    teachers.push(childSnapshot.val());
+                });
+                console.log(teachers);
+                localStorage.teachers = JSON.stringify(teachers);
+                teachers = JSON.parse(localStorage.teachers);
+
+            } else {
+                console.log('No data');
+            }
+        }).catch((error) => {
+            console.error('Error getting data', error);
+        })
+
+    }
+    else if (doneItT === "no") {
+        localStorage.didDelT = "do";
+        console.log("good");
+        let teachers = JSON.parse(localStorage.teachers);
+        console.log(teachers);
+    }
+
 }
 export function goAll() {
     window.location = "adminAll.html";

@@ -41,25 +41,36 @@
         </div>
         <div id="user">
             <Label for="user">Choose Teacher</Label>
-
+            <button type="button" id="ct" onclick="teaCheck()">teachers</button>
         </div>
         <div id="pass">
             <Label for="pass">Choose Students</Label>
+            <button type="button" id="cs" onclick="stuCheck()">students</button>
 
         </div>
-        <button type="button" id="submit" onclick="enterTea()">Submit</button>
+        <button type="button" id="submit" onclick="enterCou()">Submit</button>
         <p id="message"></p>
     </form>
 
     <pre id="course-info"></pre>
     <script type="module">
-        import { addCourse, getCourse, updateCourse, deleteCourse, check, goAll, enterStu } from './courAdd.js';
+        import { addCourse, getCourse, updateCourse, deleteCourse, addStudent, getStudent, updateStudent, deleteStudent, addTeacher, getTeacher, updateTeacher, deleteTeacher, check, stuCheck, teaCheck, goAll, enterCou } from './courAdd.js';
         window.addCourse = addCourse;
         window.getCourse = getCourse;
         window.updateCourse = updateCourse;
         window.deleteCourse = deleteCourse;
+        window.addStudent = addStudent;
+        window.getStudent = getStudent;
+        window.updateStudent = updateStudent;
+        window.deleteStudent = deleteStudent;
+        window.addTeacher = addTeacher;
+        window.getTeacher = getTeacher;
+        window.updateTeacher = updateTeacher;
+        window.deleteTeacher = deleteTeacher;
         window.goAll = goAll;
-        window.enterTea = enterStu;
+        window.enterCou = enterCou;
+        window.teaCheck = teaCheck;
+        window.stuCheck = stuCheck;
         window.onload = function () {
             check();
         };

@@ -17,7 +17,7 @@ const database = getDatabase(app);
 
 export function addTeacher(teacherId, name, teUser, tePass, schoolName) {
     set(ref(database, 'teachers/' + teacherId), {
-        teacherId: teacherId,
+        // teacherId: teacherId,
         name: name,
         teUser: teUser,
         tePass: tePass,
@@ -99,7 +99,7 @@ export function enterTea() {
             if (passT.length >= 8 && passT.includes('-') && letters.test(passT) && numbers.test(passT)) {
                 mess.textContent = 'Password good';
                 mess.style.color = 'green';
-                addTeacher(teachers[teachers.length - 1].teacherId + 1, nameT, userT, passT, schoolName);
+                addTeacher(teachers.length + 1, nameT, userT, passT, schoolName);
                 window.location = "admAT.html";
             }
             else {
@@ -111,7 +111,7 @@ export function enterTea() {
     }
 }
 export function check() {
-    localStorage.setItem("didDel", false);
+    localStorage.setItem("didDel", "do");
     let val = localStorage.getItem("school");
     console.log(val);
     let adIn = document.getElementById('adIn');
@@ -660,8 +660,6 @@ export function check() {
             localStorage.teachers = JSON.stringify(teachers);
             teachers = JSON.parse(localStorage.teachers);
             console.log(teachers[0].name);
-            // window.location = "schoolManager.html";
-
         } else {
             console.log('No data');
         }
@@ -672,7 +670,7 @@ export function check() {
 export function listT() {
     const doneIt = localStorage.getItem("didDel");
     console.log(doneIt);
-    if (!doneIt) {
+    if (doneIt === "do") {
         console.log("listT");
         let val = localStorage.getItem("school");
         console.log(val);
@@ -732,20 +730,39 @@ export function listT() {
             o++;
         }
         console.log("done");
-        localStorage.didDel = false;
+        localStorage.didDel = "no";
     }
-    else if (doneIt === true) {
+    else if (doneIt === "no") {
+        localStorage.didDel = "do";
         window.location = "admAT.html";
     }
+    console.log("hi wtf");
 }
 export function deletE(tn) {
     console.log(tn);
-    const teachers = JSON.parse(localStorage.teachers);
+    let teachers = JSON.parse(localStorage.teachers);
+    console.log(teachers);
     let o = 0;
     while (teachers.length > o) {
         if (teachers[o].name === tn) {
-            console.log("delete");
-            deleteTeacher(teachers[o].teacherId);
+            let a = 0;
+            let teacherss = JSON.parse(localStorage.teachers);
+            while (teacherss.length > a) {
+                console.log(teacherss.length + ", " + a);
+                deleteTeacher(a + 1);
+                a++;
+            }
+            let teachersss = JSON.parse(localStorage.teachers);
+            console.log("delete: " + teachersss[o].name);
+            console.log(teachersss);
+            teachersss.splice(o, 1);
+            console.log(teachersss);
+            let b = 0;
+            while (teachersss.length > b) {
+                console.log(teachersss[b].name);
+                addTeacher(b + 1, teachersss[b].name, teachersss[b].teUser, teachersss[b].tePass, teachersss[b].schoolName);
+                b++;
+            }
             window.location = "admAT.html";
             break
         }

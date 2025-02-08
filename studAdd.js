@@ -99,7 +99,7 @@ export function enterStu() {
                 mess.textContent = 'Password good';
                 mess.style.color = 'green';
                 addStudent(students.length + 1, nameT, userT, passT, schoolName);
-                window.location = "admAT.html";
+                window.location = "admAS.html";
             }
             else {
                 mess.textContent = 'Password requires: 8 characters, letters, numbers, and - symbol';
@@ -110,6 +110,7 @@ export function enterStu() {
     }
 }
 export function check() {
+    localStorage.setItem("didDel", "do");
     let val = localStorage.getItem("school");
     console.log(val);
     let adIn = document.getElementById('adIn');
@@ -666,6 +667,108 @@ export function check() {
     }).catch((error) => {
         console.error('Error getting data', error);
     })
+}
+export function listT() {
+    const doneIt = localStorage.getItem("didDel");
+    console.log(doneIt);
+    if (doneIt === "do") {
+        console.log("listT");
+        let val = localStorage.getItem("school");
+        console.log(val);
+        let schools = JSON.parse(localStorage.schools);
+        let name = 'none';
+        let cO = 'none';
+        let cT = 'none';
+        let lo = 'none';
+
+        let i = 0;
+        while (schools.length > i) {
+            if (val.includes(schools[i].name.split(' ')[0])) {
+                name = schools[i].name.split(' ')[0];
+                console.log(name);
+                cO = schools[i].color1;
+                console.log(cO);
+                cT = schools[i].color2;
+                console.log(cT);
+                lo = schools[i].logo;
+                console.log(lo);
+                break;
+            }
+            i++;
+        }
+        const students = JSON.parse(localStorage.students);
+        console.log(students);
+        let o = 0;
+        while (students.length > o) {
+            if (students[o].schoolName === name) {
+                console.log(name)
+                console.log(students[o].schoolName)
+                let studensname = students[o].name;
+                console.log(studensname);
+                let id = o + "s";
+                const div = document.createElement('div');
+                div.className = 's';
+                div.innerHTML = ` 
+            <button class="sc" type="button" id="${id}" onclick="deletE('${studensname}')">${studensname}</button> 
+            `;
+                document.getElementById('formT').appendChild(div);
+                let but = document.getElementById(id);
+                but.style.width = "200px";
+                but.style.marginTop = "0px";
+                if (cT === 'red2') {
+                    but.style.backgroundColor = '#c92727';
+                }
+                else if (cT === 'yellow2') {
+                    but.style.backgroundColor = '#ffa500';
+                }
+                else if (cT === 'green2') {
+                    but.style.backgroundColor = '#6b8e23';
+                }
+                else if (cT === 'blue2') {
+                    but.style.backgroundColor = '#191970';
+                }
+            }
+            o++;
+        }
+        console.log("done");
+        localStorage.didDel = "no";
+    }
+    else if (doneIt === "no") {
+        localStorage.didDel = "do";
+        window.location = "admAS.html";
+    }
+    console.log("hi wtf");
+}
+export function deletE(sn) {
+    console.log(sn);
+    let students = JSON.parse(localStorage.students);
+    console.log(students);
+    let o = 0;
+    while (students.length > o) {
+        if (students[o].name === sn) {
+            let a = 0;
+            let studentss = JSON.parse(localStorage.students);
+            while (studentss.length > a) {
+                console.log(studentss.length + ", " + a);
+                deleteStudent(a + 1);
+                a++;
+            }
+            let studentsss = JSON.parse(localStorage.students);
+            console.log("delete: " + studentsss[o].name);
+            console.log(studentsss);
+            studentsss.splice(o, 1);
+            console.log(studentsss);
+            let b = 0;
+            while (studentsss.length > b) {
+                console.log(studentsss[b].name);
+                addStudent(b + 1, studentsss[b].name, studentsss[b].stUser, studentsss[b].stPass, studentsss[b].schoolName);
+                b++;
+            }
+            window.location = "admAS.html";
+            break
+        }
+        o++;
+    }
 }
 export function goAll() {
     window.location = "adminAll.html";
