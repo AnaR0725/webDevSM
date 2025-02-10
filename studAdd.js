@@ -99,7 +99,7 @@ export function enterStu() {
                 mess.textContent = 'Password good';
                 mess.style.color = 'green';
                 addStudent(students.length + 1, nameT, userT, passT, schoolName);
-                window.location = "admAS.html";
+                // window.location = "admAS.html";
             }
             else {
                 mess.textContent = 'Password requires: 8 characters, letters, numbers, and - symbol';

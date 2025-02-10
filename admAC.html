@@ -39,22 +39,24 @@
             <Label for="name">Enter Course Name:</Label>
             <input type="text" id="nameT" name="name" required>
         </div>
-        <div id="user">
+        <div id="teach">
             <Label for="user">Choose Teacher</Label>
             <button type="button" id="ct" onclick="teaCheck()">teachers</button>
+
         </div>
-        <div id="pass">
+        <div id="studs">
             <Label for="pass">Choose Students</Label>
             <button type="button" id="cs" onclick="stuCheck()">students</button>
 
         </div>
         <button type="button" id="submit" onclick="enterCou()">Submit</button>
+        <button type="button" id="del" onclick="remi()">Delete</button>
         <p id="message"></p>
     </form>
 
     <pre id="course-info"></pre>
     <script type="module">
-        import { addCourse, getCourse, updateCourse, deleteCourse, addStudent, getStudent, updateStudent, deleteStudent, addTeacher, getTeacher, updateTeacher, deleteTeacher, check, stuCheck, teaCheck, goAll, enterCou } from './courAdd.js';
+        import { addCourse, getCourse, updateCourse, deleteCourse, addStudent, getStudent, updateStudent, deleteStudent, addTeacher, getTeacher, updateTeacher, deleteTeacher, check, stuCheck, teaCheck, goAll, enterCou, remi, deletE } from './courAdd.js';
         window.addCourse = addCourse;
         window.getCourse = getCourse;
         window.updateCourse = updateCourse;
@@ -67,6 +69,8 @@
         window.getTeacher = getTeacher;
         window.updateTeacher = updateTeacher;
         window.deleteTeacher = deleteTeacher;
+        window.remi = remi;
+        window.deletE = deletE;
         window.goAll = goAll;
         window.enterCou = enterCou;
         window.teaCheck = teaCheck;
