@@ -740,9 +740,56 @@ export function check() {
         }
     }
     ologoC.style.padding = "7px 7px 10px 7px";
-    localStorage.setItem("didDelS", "do");
-    localStorage.setItem("didDelT", "do");
+    // localStorage.setItem("didDelS", "do");
+    // localStorage.setItem("didDelT", "do");
     localStorage.setItem("didDel", "do");
+    let students = [];
+    students = JSON.parse(localStorage.students);
+    console.log(students);
+    name = name.split(" ")[0];
+    let o = 0;
+    while (students.length > o) {
+        if (students[o].schoolName === name) {
+            console.log(name)
+            console.log(students[o].schoolName)
+            let studensname = students[o].name;
+            console.log(studensname);
+            let id = o + "s";
+            const div = document.createElement('div');
+            div.className = 's';
+            div.innerHTML = ` 
+                    <input type="checkbox" id="${id}" name="students" value="${studensname}>
+                    <label for="${id} id="lab${id}">${studensname}</label> 
+                    `;
+            document.getElementById('studs').appendChild(div);
+            let but = document.getElementById('cs');
+            but.style.visibility = "hidden";
+        }
+        o++;
+    }
+    let teachers = [];
+    teachers = JSON.parse(localStorage.teachers);
+    console.log(teachers);
+    let a = 0;
+    while (teachers.length > a) {
+        if (teachers[a].schoolName === name) {
+            console.log(name)
+            console.log(teachers[a].schoolName)
+            let teacherName = teachers[a].name;
+            console.log(teacherName);
+            let id = a + "t";
+            const div = document.createElement('div');
+            div.className = 's';
+            div.innerHTML = ` 
+            <input type="radio" id="${id}" name="teacher" value="${teacherName}>
+            <label for="${id} id="lab${id}">${teacherName}</label> 
+            `;
+            document.getElementById('teach').appendChild(div);
+            let but = document.getElementById('ct');
+            but.style.visibility = "hidden";
+        }
+        a++;
+    }
     let courses = [];
     localStorage.courses = JSON.stringify(courses);
     const dbRef = ref(database, 'courses/');
@@ -764,136 +811,136 @@ export function check() {
         console.error('Error getting data', error);
     })
 }
-export function stuCheck() {
-    const doneItS = localStorage.getItem("didDelS");
-    console.log(doneItS);
-    let val = localStorage.getItem("school");
-    console.log(val);
-    let schools = JSON.parse(localStorage.schools);
-    let name = 'none';
-    let cO = 'none';
-    let cT = 'none';
-    let lo = 'none';
+// export function stuCheck() {
+//     const doneItS = localStorage.getItem("didDelS");
+//     console.log(doneItS);
+//     let val = localStorage.getItem("school");
+//     console.log(val);
+//     let schools = JSON.parse(localStorage.schools);
+//     let name = 'none';
+//     let cO = 'none';
+//     let cT = 'none';
+//     let lo = 'none';
 
-    let i = 0;
-    while (schools.length > i) {
-        if (val.includes(schools[i].name.split(' ')[0])) {
-            name = schools[i].name.split(' ')[0];
-            console.log(name);
-            cO = schools[i].color1;
-            console.log(cO);
-            cT = schools[i].color2;
-            console.log(cT);
-            lo = schools[i].logo;
-            console.log(lo);
-            break;
-        }
-        i++;
-    }
-    localStorage.didDelS = "no";
-    let students = [];
-    localStorage.students = JSON.stringify(students);
-    const dbRef = ref(database, 'students/');
-    return get(dbRef).then((snapshot) => {
-        if (snapshot.exists()) {
-            snapshot.forEach(childSnapshot => {
-                students.push(childSnapshot.val());
-            });
-            console.log(students);
-            localStorage.students = JSON.stringify(students);
-            students = JSON.parse(localStorage.students);
-            let o = 0;
-            while (students.length > o) {
-                if (students[o].schoolName === name) {
-                    console.log(name)
-                    console.log(students[o].schoolName)
-                    let studensname = students[o].name;
-                    console.log(studensname);
-                    let id = o + "s";
-                    const div = document.createElement('div');
-                    div.className = 's';
-                    div.innerHTML = ` 
-                    <input type="checkbox" id="${id}" name="students" value="${studensname}>
-                    <label for="${id} id="lab${id}">${studensname}</label> 
-                    `;
-                    document.getElementById('studs').appendChild(div);
-                    let but = document.getElementById('cs');
-                    but.style.visibility = "hidden";
-                }
-                o++;
-            }
-        } else {
-            console.log('No data');
-        }
-    }).catch((error) => {
-        console.error('Error getting data', error);
-    })
-}
-export function teaCheck() {
-    const doneItT = localStorage.getItem("didDelT");
-    console.log(doneItT);
-    let val = localStorage.getItem("school");
-    console.log(val);
-    let schools = JSON.parse(localStorage.schools);
-    let name = 'none';
-    let cO = 'none';
-    let cT = 'none';
-    let lo = 'none';
+//     let i = 0;
+//     while (schools.length > i) {
+//         if (val.includes(schools[i].name.split(' ')[0])) {
+//             name = schools[i].name.split(' ')[0];
+//             console.log(name);
+//             cO = schools[i].color1;
+//             console.log(cO);
+//             cT = schools[i].color2;
+//             console.log(cT);
+//             lo = schools[i].logo;
+//             console.log(lo);
+//             break;
+//         }
+//         i++;
+//     }
+//     localStorage.didDelS = "no";
+//     let students = [];
+//     localStorage.students = JSON.stringify(students);
+//     const dbRef = ref(database, 'students/');
+//     return get(dbRef).then((snapshot) => {
+//         if (snapshot.exists()) {
+//             snapshot.forEach(childSnapshot => {
+//                 students.push(childSnapshot.val());
+//             });
+//             console.log(students);
+//             localStorage.students = JSON.stringify(students);
+//             students = JSON.parse(localStorage.students);
+//             let o = 0;
+//             while (students.length > o) {
+//                 if (students[o].schoolName === name) {
+//                     console.log(name)
+//                     console.log(students[o].schoolName)
+//                     let studensname = students[o].name;
+//                     console.log(studensname);
+//                     let id = o + "s";
+//                     const div = document.createElement('div');
+//                     div.className = 's';
+//                     div.innerHTML = ` 
+//                     <input type="checkbox" id="${id}" name="students" value="${studensname}>
+//                     <label for="${id} id="lab${id}">${studensname}</label> 
+//                     `;
+//                     document.getElementById('studs').appendChild(div);
+//                     let but = document.getElementById('cs');
+//                     but.style.visibility = "hidden";
+//                 }
+//                 o++;
+//             }
+//         } else {
+//             console.log('No data');
+//         }
+//     }).catch((error) => {
+//         console.error('Error getting data', error);
+//     })
+// }
+// export function teaCheck() {
+//     const doneItT = localStorage.getItem("didDelT");
+//     console.log(doneItT);
+//     let val = localStorage.getItem("school");
+//     console.log(val);
+//     let schools = JSON.parse(localStorage.schools);
+//     let name = 'none';
+//     let cO = 'none';
+//     let cT = 'none';
+//     let lo = 'none';
 
-    let i = 0;
-    while (schools.length > i) {
-        if (val.includes(schools[i].name.split(' ')[0])) {
-            name = schools[i].name.split(' ')[0];
-            console.log(name);
-            cO = schools[i].color1;
-            console.log(cO);
-            cT = schools[i].color2;
-            console.log(cT);
-            lo = schools[i].logo;
-            console.log(lo);
-            break;
-        }
-        i++;
-    }
-    localStorage.didDelT = "no";
-    let teachers = [];
-    localStorage.teachers = JSON.stringify(teachers);
-    const dbRef = ref(database, 'teachers/');
-    return get(dbRef).then((snapshot) => {
-        if (snapshot.exists()) {
-            snapshot.forEach(childSnapshot => {
-                teachers.push(childSnapshot.val());
-            });
-            console.log(teachers);
-            localStorage.teachers = JSON.stringify(teachers);
-            teachers = JSON.parse(localStorage.teachers);
-            let o = 0;
-            while (teachers.length > o) {
-                if (teachers[o].schoolName === name) {
-                    console.log(name)
-                    console.log(teachers[o].schoolName)
-                    let teacherName = teachers[o].name;
-                    console.log(teacherName);
-                    let id = o + "t";
-                    const div = document.createElement('div');
-                    div.className = 's';
-                    div.innerHTML = ` 
-                    <input type="radio" id="${id}" name="teacher" value="${teacherName}>
-                    <label for="${id} id="lab${id}">${teacherName}</label> 
-                    `;
-                    document.getElementById('teach').appendChild(div);
-                    let but = document.getElementById('ct');
-                    but.style.visibility = "hidden";
-                }
-                o++;
-            }
-        } else {
-            console.log('No data');
-        }
-    }).catch((error) => {
-        console.error('Error getting data', error);
-    })
-}
+//     let i = 0;
+//     while (schools.length > i) {
+//         if (val.includes(schools[i].name.split(' ')[0])) {
+//             name = schools[i].name.split(' ')[0];
+//             console.log(name);
+//             cO = schools[i].color1;
+//             console.log(cO);
+//             cT = schools[i].color2;
+//             console.log(cT);
+//             lo = schools[i].logo;
+//             console.log(lo);
+//             break;
+//         }
+//         i++;
+//     }
+//     localStorage.didDelT = "no";
+//     let teachers = [];
+//     localStorage.teachers = JSON.stringify(teachers);
+//     const dbRef = ref(database, 'teachers/');
+//     return get(dbRef).then((snapshot) => {
+//         if (snapshot.exists()) {
+//             snapshot.forEach(childSnapshot => {
+//                 teachers.push(childSnapshot.val());
+//             });
+//             console.log(teachers);
+//             localStorage.teachers = JSON.stringify(teachers);
+//             teachers = JSON.parse(localStorage.teachers);
+//             let o = 0;
+//             while (teachers.length > o) {
+//                 if (teachers[o].schoolName === name) {
+//                     console.log(name)
+//                     console.log(teachers[o].schoolName)
+//                     let teacherName = teachers[o].name;
+//                     console.log(teacherName);
+//                     let id = o + "t";
+//                     const div = document.createElement('div');
+//                     div.className = 's';
+//                     div.innerHTML = ` 
+//                     <input type="radio" id="${id}" name="teacher" value="${teacherName}>
+//                     <label for="${id} id="lab${id}">${teacherName}</label> 
+//                     `;
+//                     document.getElementById('teach').appendChild(div);
+//                     let but = document.getElementById('ct');
+//                     but.style.visibility = "hidden";
+//                 }
+//                 o++;
+//             }
+//         } else {
+//             console.log('No data');
+//         }
+//     }).catch((error) => {
+//         console.error('Error getting data', error);
+//     })
+// }
 export function remi() {
     const doneIt = localStorage.getItem("didDel");
     console.log(doneIt);
@@ -935,7 +982,7 @@ export function remi() {
                 const div = document.createElement('div');
                 div.className = 's';
                 div.innerHTML = ` 
-            <button class="sc" type="button" id="${id}" onclick="deletE('${courseName}')">${courseName}</button> 
+            <button class="sc" type="button" id="${id}" onclick="ope('${courseName}')">${courseName}</button> 
             `;
                 document.getElementById('formT').appendChild(div);
                 let but = document.getElementById(id);
@@ -964,6 +1011,41 @@ export function remi() {
         window.location = "admAC.html";
     }
     console.log("hi wtf");
+}
+export function ope(cn) {
+    console.log(cn);
+    let courses = JSON.parse(localStorage.courses);
+    console.log(courses);
+    let val = localStorage.getItem("school");
+    console.log(val);
+    let schools = JSON.parse(localStorage.schools);
+    let name = 'none';
+
+    let i = 0;
+    while (schools.length > i) {
+        if (val.includes(schools[i].name.split(' ')[0])) {
+            name = schools[i].name.split(' ')[0];
+            console.log(name);
+            break;
+        }
+        i++;
+    }
+    let x = 0;
+    let cName = "none";
+    let teach = "none";
+    let studs = "none";
+    while (courses.length > x) {
+        if (courses[x].name === cn && courses[x].schoolName === name) {
+            cName = courses[x].name;
+            teach = courses[x].coTeach;
+            studs = courses[x].coStuds.split(',');
+            break;
+        }
+        x++;
+    }
+    let nameE = document.getElementById("nameT");
+    nameE.value = cName;
+
 }
 export function deletE(cn) {
     console.log(cn);

@@ -50,13 +50,13 @@
 
         </div>
         <button type="button" id="submit" onclick="enterCou()">Submit</button>
-        <button type="button" id="del" onclick="remi()">Delete</button>
+        <button type="button" id="del" onclick="remi()">Courses</button>
         <p id="message"></p>
     </form>
 
     <pre id="course-info"></pre>
     <script type="module">
-        import { addCourse, getCourse, updateCourse, deleteCourse, addStudent, getStudent, updateStudent, deleteStudent, addTeacher, getTeacher, updateTeacher, deleteTeacher, check, stuCheck, teaCheck, goAll, enterCou, remi, deletE } from './courAdd.js';
+        import { addCourse, getCourse, updateCourse, deleteCourse, addStudent, getStudent, updateStudent, deleteStudent, addTeacher, getTeacher, updateTeacher, deleteTeacher, check, goAll, enterCou, remi, ope, deletE } from './courAdd.js';
         window.addCourse = addCourse;
         window.getCourse = getCourse;
         window.updateCourse = updateCourse;
@@ -70,11 +70,12 @@
         window.updateTeacher = updateTeacher;
         window.deleteTeacher = deleteTeacher;
         window.remi = remi;
+        window.ope = ope;
         window.deletE = deletE;
         window.goAll = goAll;
         window.enterCou = enterCou;
-        window.teaCheck = teaCheck;
-        window.stuCheck = stuCheck;
+        // window.teaCheck = teaCheck;
+        // window.stuCheck = stuCheck;
         window.onload = function () {
             check();
         };
