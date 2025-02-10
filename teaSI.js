@@ -587,7 +587,7 @@ export function check() {
     let x = 0;
     while (x < teachers.length) {
         if (teachers[x].tePass === pass && teachers[x].teUser === user) {
-            localStorage.setItem("teacher", teachers[x].name + ", " + teachers[x].tePass + ", " + teachers[x].teUser + ", " + teachers[x].schoolName);
+            localStorage.setItem("teacher", teachers[x].name);
             let messss = localStorage.getItem("teacher");
             console.log(messss);
             window.location = "teacherInfo.html";

@@ -586,7 +586,7 @@ export function check() {
     let x = 0;
     while (x < students.length) {
         if (students[x].stPass === pass && students[x].stUser === user) {
-            localStorage.setItem("Student", students[x].name + ", " + students[x].stPass + ", " + students[x].stUser + ", " + students[x].schoolName);
+            localStorage.setItem("Student", students[x].name);
             let messss = localStorage.getItem("Student");
             console.log(messss);
             window.location = "StudentInfo.html";

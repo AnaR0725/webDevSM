@@ -970,8 +970,22 @@ export function deletE(cn) {
     let courses = JSON.parse(localStorage.courses);
     console.log(courses);
     let o = 0;
+    let val = localStorage.getItem("school");
+    console.log(val);
+    let schools = JSON.parse(localStorage.schools);
+    let name = 'none';
+
+    let i = 0;
+    while (schools.length > i) {
+        if (val.includes(schools[i].name.split(' ')[0])) {
+            name = schools[i].name.split(' ')[0];
+            console.log(name);
+            break;
+        }
+        i++;
+    }
     while (courses.length > o) {
-        if (courses[o].name === cn) {
+        if (courses[o].name === cn && courses[o].schoolName === name) {
             let a = 0;
             let coursess = JSON.parse(localStorage.courses);
             while (coursess.length > a) {

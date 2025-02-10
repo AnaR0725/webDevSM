@@ -99,7 +99,7 @@ export function enterStu() {
                 mess.textContent = 'Password good';
                 mess.style.color = 'green';
                 addStudent(students.length + 1, nameT, userT, passT, schoolName);
-                // window.location = "admAS.html";
+                window.location = "admAS.html";
             }
             else {
                 mess.textContent = 'Password requires: 8 characters, letters, numbers, and - symbol';
@@ -659,8 +659,6 @@ export function check() {
             localStorage.students = JSON.stringify(students);
             students = JSON.parse(localStorage.students);
             console.log(students[0].name);
-            // window.location = "schoolManager.html";
-
         } else {
             console.log('No data');
         }
@@ -744,8 +742,22 @@ export function deletE(sn) {
     let students = JSON.parse(localStorage.students);
     console.log(students);
     let o = 0;
+    let val = localStorage.getItem("school");
+    console.log(val);
+    let schools = JSON.parse(localStorage.schools);
+    let name = 'none';
+
+    let i = 0;
+    while (schools.length > i) {
+        if (val.includes(schools[i].name.split(' ')[0])) {
+            name = schools[i].name.split(' ')[0];
+            console.log(name);
+            break;
+        }
+        i++;
+    }
     while (students.length > o) {
-        if (students[o].name === sn) {
+        if (students[o].name === sn && students[o].schoolName === name) {
             let a = 0;
             let studentss = JSON.parse(localStorage.students);
             while (studentss.length > a) {

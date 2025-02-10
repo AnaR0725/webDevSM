@@ -5,11 +5,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Information</title>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js"></script>
+    <script type="module" src="studInfo.js"></script>
+    <link rel="stylesheet" href="studInfo.css">
+    <link rel="icon" href="data:,">
 </head>
 
-<body>
-    <h1>Student Information</h1>
+<body id="bod" onload="check()">
+    <header id="heading">
+        <img src="" alt="" id="logoC">
+        <h1 id="head"></h1>
 
+        <form action="studentSI.html" autocomplete="on">
+            <button id="back" type="submit">&#8592 Back</button>
+        </form>
+    </header>
+    <p id="message"></p>
+
+    <pre id="Student-info"></pre>
+    <script type="module">
+        import { addStudent, getStudent, updateStudent, deleteStudent, check } from './studInfo.js';
+        window.addStudent = addStudent;
+        window.getStudent = getStudent;
+        window.updateStudent = updateStudent;
+        window.deleteStudent = deleteStudent;
+        window.onload = function () {
+            check();
+        };
+    </script>
 </body>
 
 </html>
