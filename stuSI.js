@@ -583,18 +583,23 @@ export function check() {
     const user = document.getElementById("userS").value;
     const pass = document.getElementById("passS").value;
     const message = document.getElementById("message");
+    let donne = 0;
     let x = 0;
     while (x < students.length) {
         if (students[x].stPass === pass && students[x].stUser === user) {
             localStorage.setItem("Student", students[x].name);
             let messss = localStorage.getItem("Student");
             console.log(messss);
+            donne = 1;
             window.location = "StudentInfo.html";
             break;
         }
         x++;
     }
-    message.textContent = "Password and/or Username incorrect";
-    message.style.color = 'red';
+    if (donne === 0) {
+        message.textContent = "Password and/or Username incorrect";
+        message.style.color = 'red';
+
+    }
 }
 
