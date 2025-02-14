@@ -111,50 +111,26 @@ export function check() {
     const at = document.getElementById('at');
     const ac = document.getElementById('ac');
     const back = document.getElementById('back');
-    sl.style.margin = "25px 7px 10px 7px";
-    as.style.margin = "25px 7px 10px 7px";
-    at.style.margin = "25px 7px 10px 7px";
-    ac.style.margin = "25px 7px 10px 7px";
-    back.style.margin = "25px 7px 10px 7px";
-    sl.style.height = '60px';
-    sl.style.width = '100px';
-    as.style.height = '60px';
-    as.style.width = '100px';
-    at.style.height = '60px';
-    at.style.width = '100px';
-    ac.style.height = '60px';
-    ac.style.width = '100px';
-    back.style.height = '60px';
-    back.style.width = '100px';
-
-    if (cT === 'red2') {
-        sl.style.backgroundColor = '#c92727';
-        as.style.backgroundColor = '#c92727';
-        at.style.backgroundColor = '#c92727';
-        ac.style.backgroundColor = '#c92727';
-        back.style.backgroundColor = '#c92727';
-    }
-    else if (cT === 'yellow2') {
-        sl.style.backgroundColor = '#ffa500';
-        as.style.backgroundColor = '#ffa500';
-        at.style.backgroundColor = '#ffa500';
-        ac.style.backgroundColor = '#ffa500';
-        back.style.backgroundColor = '#ffa500';
-    }
-    else if (cT === 'green2') {
-        sl.style.backgroundColor = '#6b8e23';
-        as.style.backgroundColor = '#6b8e23';
-        at.style.backgroundColor = '#6b8e23';
-        ac.style.backgroundColor = '#6b8e23';
-        back.style.backgroundColor = '#6b8e23';
-    }
-    else if (cT === 'blue2') {
-        sl.style.backgroundColor = '#191970';
-        as.style.backgroundColor = '#191970';
-        at.style.backgroundColor = '#191970';
-        ac.style.backgroundColor = '#191970';
-        back.style.backgroundColor = '#191970';
-    }
+    sl.style.height = "60px";
+    as.style.height = "60px";
+    at.style.height = "60px";
+    ac.style.height = "60px";
+    back.style.height = "60px";
+    sl.style.width = "100px";
+    as.style.width = "100px";
+    at.style.width = "100px";
+    ac.style.width = "100px";
+    back.style.width = "100px";
+    sl.style.textAlign = "center";
+    as.style.textAlign = "center";
+    at.style.textAlign = "center";
+    ac.style.textAlign = "center";
+    back.style.textAlign = "center";
+    sl.style.margin = "10px 7px 10px 7px";
+    as.style.margin = "10px 7px 10px 7px";
+    at.style.margin = "10px 7px 10px 7px";
+    ac.style.margin = "10px 7px 10px 7px";
+    back.style.margin = "35px 7px 10px 7px";
     const ologoC = document.getElementById('logoC');
     if (lo === "treeLogo") {
         if (cO === 'red') {
@@ -702,44 +678,6 @@ export function setNew() {
         adIn.style.backgroundColor = '#191970';
         adHead.style.backgroundColor = '#595997';
     }
-    const sl = document.getElementById('sl');
-    const as = document.getElementById('as');
-    const at = document.getElementById('at');
-    const ac = document.getElementById('ac');
-    const back = document.getElementById('back');
-    sl.style.margin = "25px 7px 25px 7px";
-    as.style.margin = "25px 7px 25px 7px";
-    at.style.margin = "25px 7px 25px 7px";
-    ac.style.margin = "25px 7px 25px 7px";
-    back.style.margin = "25px 7px 25px 7px";
-    if (ocolorTwo === 'red2') {
-        sl.style.backgroundColor = '#c92727';
-        as.style.backgroundColor = '#c92727';
-        at.style.backgroundColor = '#c92727';
-        ac.style.backgroundColor = '#c92727';
-        back.style.backgroundColor = '#c92727';
-    }
-    else if (ocolorTwo === 'yellow2') {
-        sl.style.backgroundColor = '#ffa500';
-        as.style.backgroundColor = '#ffa500';
-        at.style.backgroundColor = '#ffa500';
-        ac.style.backgroundColor = '#ffa500';
-        back.style.backgroundColor = '#ffa500';
-    }
-    else if (ocolorTwo === 'green2') {
-        sl.style.backgroundColor = '#6b8e23';
-        as.style.backgroundColor = '#6b8e23';
-        at.style.backgroundColor = '#6b8e23';
-        ac.style.backgroundColor = '#6b8e23';
-        back.style.backgroundColor = '#6b8e23';
-    }
-    else if (ocolorTwo === 'blue2') {
-        sl.style.backgroundColor = '#191970';
-        as.style.backgroundColor = '#191970';
-        at.style.backgroundColor = '#191970';
-        ac.style.backgroundColor = '#191970';
-        back.style.backgroundColor = '#191970';
-    }
     const ologoC = document.getElementById('logoC');
     if (ologo === 'treeLogo') {
         if (ocolorOne === 'red') {
@@ -1193,4 +1131,26 @@ export function setNew() {
     }
     ologoC.style.padding = "7px 7px 10px 7px";
 
+}
+export function goo(where) {
+    console.log("hi");
+    if (where === "sl") {
+        window.location = "adminInfo.html";
+    }
+    else if (where === "as") {
+        window.location = "admAS.html";
+    }
+    else if (where === "at") {
+        window.location = "admAT.html";
+    }
+    else if (where === "ac") {
+        window.location = "admAC.html";
+    }
+    else if (where === "back") {
+        window.location = "adminSI.html";
+    }
+
+    else if (where === "main") {
+        window.location = "adminAll.html";
+    }
 }

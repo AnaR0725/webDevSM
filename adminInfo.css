@@ -15,6 +15,19 @@ button {
     text-align: center;
 }
 
+h1 {
+    font-size: xx-large;
+
+}
+
+#hee {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
 div {
     display: flex;
     flex-direction: row;
@@ -23,8 +36,10 @@ div {
 }
 
 #heading {
+
     display: flex;
     flex-direction: row;
+    align-items: center;
 }
 
 #head {

@@ -15,24 +15,15 @@
 <body id="adIn" onload="check()">
     <header id="heading">
         <img src="" alt="" id="logoC">
-        <h1 id="head" onclick="goAll()"></h1>
+        <h1 id="head" onclick="goo('main')"></h1>
 
-        <form id="slf" action="adminInfo.html" autocomplete="on">
-            <button id="sl" type="submit">School Look</button>
-        </form>
-        <form id="asf" action="admAS.html" autocomplete="on">
-            <button id="as" type="submit">Add Student</button>
-        </form>
-        <form id="atf" action="admAT.html" autocomplete="on">
-            <button id="at" type="submit">Add Teacher</button>
-        </form>
-        <form action="admAC.html" autocomplete="on">
-            <button id="ac" type="submit">Add Course</button>
-        </form>
-        <form id="backf" action="adminSI.html" autocomplete="on">
-            <button id="back" type="submit">&#8592 Back</button>
-        </form>
-        <script src="allAdd.js"></script>
+        <div id="hee">
+            <h2 onclick="goo('sl')" id="sl">School Look</h2>
+            <h2 onclick="goo('as')" id="as">Add Student</h2>
+            <h2 onclick="goo('at')" id="at">Add Teacher</h2>
+            <h2 onclick="goo('ac')" id="ac">Add Course</h2>
+            <h2 onclick="goo('back')" id="back">&#8592 Back</h2>
+        </div>
     </header>
     <form action="" id="formT">
         <br>
@@ -84,7 +75,7 @@
 
     <pre id="school-info"></pre>
     <script type="module">
-        import { addSchool, getSchool, updateSchool, deleteSchool, check, setNew, back, goAll } from './adinfo.js';
+        import { addSchool, getSchool, updateSchool, deleteSchool, check, setNew, back, goAll, goo } from './adinfo.js';
         window.addSchool = addSchool;
         window.getSchool = getSchool;
         window.updateSchool = updateSchool;
@@ -92,6 +83,7 @@
         window.setNew = setNew;
         window.back = back;
         window.goAll = goAll;
+        window.goo = goo;
         window.onload = function () {
             check();
         };

@@ -53,6 +53,7 @@ h1 {
 }
 
 .s .dd-content {
+
     display: none;
     position: relative;
     font-size: medium;
