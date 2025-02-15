@@ -693,11 +693,12 @@ export function listT() {
                 const div = document.createElement('div');
                 div.className = 's';
                 div.innerHTML = ` 
-            <button class="sc" type="button" id="${id}" onclick="deletE('${studensname}')">${studensname}</button> 
+            <a class="dropdown-content" id="${id}" onclick="deletE('${studensname}')">${studensname}</a> 
             `;
-                document.getElementById('formT').appendChild(div);
-                let but = document.getElementById(id);
+                document.getElementById('myDropdown').appendChild(div);
+                let but = document.getElementById("myDropdown");
                 but.style.width = "200px";
+                div.style.border = "2px solid black";
                 but.style.marginTop = "0px";
                 if (cT === 'red2') {
                     but.style.backgroundColor = '#c92727';

@@ -713,6 +713,7 @@ export function check() {
     }
     ologoC.style.padding = "7px 7px 10px 7px";
     localStorage.setItem("didDel", "do");
+    localStorage.setItem("thisOne", " ");
     let students = [];
     students = JSON.parse(localStorage.students);
     console.log(students);
@@ -726,14 +727,61 @@ export function check() {
             console.log(studensname);
             let id = o + "s";
             const div = document.createElement('div');
-            div.className = 's';
+            div.className = 'outs';
             div.innerHTML = ` 
-                    <input type="checkbox" id="${id}" name="students" value="${studensname}>
-                    <label for="${id} id="lab${id}">${studensname}</label> 
+                    <a class="outs" tabindex="1" onclick="thisOne('${studensname}')" id="lab${id}">${studensname}</a> 
                     `;
-            document.getElementById('studs').appendChild(div);
-            let but = document.getElementById('cs');
-            but.style.visibility = "hidden";
+            document.getElementById('studsOut').appendChild(div);
+            let but = document.getElementById("studsOut");
+            but.style.width = "200px";
+            div.style.border = "2px solid black";
+            but.style.marginTop = "0px";
+            if (cT === 'red2') {
+                but.style.backgroundColor = '#c92727';
+            }
+            else if (cT === 'yellow2') {
+                but.style.backgroundColor = '#ffa500';
+            }
+            else if (cT === 'green2') {
+                but.style.backgroundColor = '#6b8e23';
+            }
+            else if (cT === 'blue2') {
+                but.style.backgroundColor = '#191970';
+            }
+        }
+        o++;
+    }
+    o = 0;
+    console.log("again");
+    while (students.length > o) {
+        if (students[o].schoolName === name) {
+            console.log("what");
+            let studensname = students[o].name;
+            let id = o + "s";
+            const div2 = document.createElement('div');
+            div2.className = 'ins';
+            div2.innerHTML = ` 
+                    <a class="ins" tabindex="1" onclick="thisOne('${studensname}')" id="lab${id}">_______</a> 
+                    `;
+            document.getElementById('studsIn').appendChild(div2);
+            let but = document.getElementById("studsIn");
+            let part = document.getElementById("lab" + id);
+            part.style.height = "10px";
+            but.style.width = "200px";
+            div2.style.border = "2px solid black";
+            but.style.marginTop = "0px";
+            if (cT === 'red2') {
+                but.style.backgroundColor = '#c92727';
+            }
+            else if (cT === 'yellow2') {
+                but.style.backgroundColor = '#ffa500';
+            }
+            else if (cT === 'green2') {
+                but.style.backgroundColor = '#6b8e23';
+            }
+            else if (cT === 'blue2') {
+                but.style.backgroundColor = '#191970';
+            }
         }
         o++;
     }
@@ -755,8 +803,6 @@ export function check() {
             <label for="${id} id="lab${id}">${teacherName}</label> 
             `;
             document.getElementById('teach').appendChild(div);
-            let but = document.getElementById('ct');
-            but.style.visibility = "hidden";
         }
         a++;
     }
@@ -812,11 +858,12 @@ export function remi() {
                 const div = document.createElement('div');
                 div.className = 's';
                 div.innerHTML = ` 
-            <button class="sc" type="button" id="${id}" onclick="ope('${courseName}')">${courseName}</button> 
+            <a class="dropdown-content" id="${id}" onclick="ope('${courseName}')">${courseName}</a> 
             `;
-                document.getElementById('formT').appendChild(div);
-                let but = document.getElementById(id);
+                document.getElementById('myDropdown').appendChild(div);
+                let but = document.getElementById("myDropdown");
                 but.style.width = "200px";
+                div.style.border = "2px solid black"
                 but.style.marginTop = "0px";
                 if (cT === 'red2') {
                     but.style.backgroundColor = '#c92727';
@@ -1031,4 +1078,21 @@ export function goo(where) {
     else if (where === "main") {
         window.location = "adminAll.html";
     }
+}
+export function removeIt() {
+    let moStu = localStorage.getItem("thisOne");
+    if (moStu !== " ") {
+        console.log(moStu);
+    }
+
+}
+export function addIt() {
+    let moStu = localStorage.getItem("thisOne");
+    if (moStu !== " ") {
+        console.log(moStu);
+    }
+}
+export function thisOne(nameS) {
+    console.log(nameS);
+    localStorage.thisOne = nameS;
 }

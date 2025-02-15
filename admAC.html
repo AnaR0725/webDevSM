@@ -33,16 +33,37 @@
         </div>
         <div id="teach">
             <Label for="user">Choose Teacher</Label>
-            <button type="button" id="ct" onclick="teaCheck()">teachers</button>
 
         </div>
         <div id="studs">
             <Label for="pass">Choose Students</Label>
-            <button type="button" id="cs" onclick="stuCheck()">students</button>
+            <div id="stuSels">
+                <div id="out" class="outs">
+                    <div class="tog">
+                        <input type="text" class="outs">
+                        <button class="outs" id="searchIt" onclick="searchIt()">Search</button>
+                    </div>
+                    <div class="outs" id="studsOut"></div>
+                </div>
+                <button onclick="removeIt()" type="button">&lt;</button>
+                <button onclick="addIt()" type="button">&gt;</button>
+                <div id="in" class="ins">
+                    <div class="tog">
+                        <input type="text" class="ins">
+                        <button class="ins" id="searchIt" onclick="searchIt()">Search</button>
+                    </div>
+                    <div class="ins" id="studsIn"></div>
+                </div>
+            </div>
 
         </div>
         <button type="button" id="submit" onclick="enterCou()">Submit</button>
-        <button type="button" id="del" onclick="remi()">Courses</button>
+        <br>
+        <div class="dropdown">
+            <button type="button" id="del" onclick="remi()">Courses</button>
+            <div id="myDropdown" class="dropdown-content"></div>
+        </div>
+        <br>
         <button type="button" id="change" onclick="upCha()">Update</button>
         <button type="button" id="dele" onclick="deletE()">Delete</button>
         <p id="message"></p>
@@ -50,7 +71,7 @@
 
     <pre id="course-info"></pre>
     <script type="module">
-        import { addCourse, getCourse, updateCourse, deleteCourse, addStudent, getStudent, updateStudent, deleteStudent, addTeacher, getTeacher, updateTeacher, deleteTeacher, check, goAll, enterCou, remi, ope, upCha, deletE, goo } from './courAdd.js';
+        import { addCourse, getCourse, updateCourse, deleteCourse, addStudent, getStudent, updateStudent, deleteStudent, addTeacher, getTeacher, updateTeacher, deleteTeacher, check, goAll, enterCou, remi, ope, upCha, deletE, goo, addIt, removeIt, thisOne } from './courAdd.js';
         window.addCourse = addCourse;
         window.getCourse = getCourse;
         window.updateCourse = updateCourse;
@@ -70,8 +91,9 @@
         window.goAll = goAll;
         window.goo = goo;
         window.enterCou = enterCou;
-        // window.teaCheck = teaCheck;
-        // window.stuCheck = stuCheck;
+        window.addIt = addIt;
+        window.removeIt = removeIt;
+        window.thisOne = thisOne;
         window.onload = function () {
             check();
         };

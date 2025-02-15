@@ -90,17 +90,6 @@ a:hover {
     background-color: rgb(178, 181, 173);
 }
 
-/* .s:nth-of-type(2) a:hover {
-    background-color: rgb(178, 181, 173);
-}
-
-.s:nth-of-type(3) a:hover {
-    background-color: rgb(178, 181, 173);
-}
-
-.s:nth-of-type(4) a:hover {
-    background-color: rgb(178, 181, 173);
-} */
 
 .s:hover .dd-content {
     display: flex;

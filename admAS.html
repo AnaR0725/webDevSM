@@ -40,7 +40,12 @@
             <input type="password" id="passT" name="pass" required>
         </div>
         <button type="button" id="submit" onclick="enterTea()">Submit</button>
-        <button type="button" id="del" onclick="listT()">Delete</button>
+        <br>
+        <div class="dropdown">
+            <button type="button" id="del" onclick="listT()">Delete</button>
+            <div id="myDropdown" class="dropdown-content"></div>
+        </div>
+        <br>
         <p id="message"></p>
     </form>
 
