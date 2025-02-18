@@ -40,8 +40,8 @@
             <div id="stuSels">
                 <div id="out" class="outs">
                     <div class="tog">
-                        <input type="text" class="outs">
-                        <button class="outs" id="searchIt" onclick="searchIt()">Search</button>
+                        <input type="text" class="outs" id="whoO">
+                        <button class="outs" id="searchIt" type="button" onclick="seaIt('L')">Search</button>
                     </div>
                     <div class="outs" id="studsOut"></div>
                 </div>
@@ -49,15 +49,15 @@
                 <button onclick="addIt()" type="button">&gt;</button>
                 <div id="in" class="ins">
                     <div class="tog">
-                        <input type="text" class="ins">
-                        <button class="ins" id="searchIt" onclick="searchIt()">Search</button>
+                        <input type="text" class="ins" id="whoI">
+                        <button class="ins" id="searchIt" type="button" onclick="seaIt('R')">Search</button>
                     </div>
                     <div class="ins" id="studsIn"></div>
                 </div>
             </div>
 
         </div>
-        <button type="button" id="submit" onclick="enterCou()">Submit</button>
+        <button type="button" id="submit" onclick="doPls('enterCou')">Submit</button>
         <br>
         <div class="dropdown">
             <button type="button" id="del" onclick="doPls('remi')">Courses</button>
@@ -71,7 +71,7 @@
 
     <pre id="course-info"></pre>
     <script type="module">
-        import { addCourse, getCourse, remi, updateCourse, deleteCourse, addStudent, getStudent, updateStudent, deleteStudent, addTeacher, getTeacher, updateTeacher, deleteTeacher, check, goAll, enterCou, doPls, ope, upCha, deletE, goo, addIt, studsMake, removeIt, thisOne } from './courAdd.js';
+        import { addCourse, getCourse, remi, updateCourse, deleteCourse, addStudent, getStudent, updateStudent, deleteStudent, addTeacher, getTeacher, updateTeacher, deleteTeacher, check, goAll, enterCou, doPls, ope, upCha, deletE, goo, addIt, studsMake, removeIt, thisOne, seaIt } from './courAdd.js';
         window.addCourse = addCourse;
         window.getCourse = getCourse;
         window.updateCourse = updateCourse;
@@ -91,6 +91,7 @@
         window.deletE = deletE;
         window.goAll = goAll;
         window.goo = goo;
+        window.seaIt = seaIt;
         window.enterCou = enterCou;
         window.addIt = addIt;
         window.removeIt = removeIt;

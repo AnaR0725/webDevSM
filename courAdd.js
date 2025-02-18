@@ -812,6 +812,30 @@ export function doPls(what) {
             console.error('Error getting data', error);
         })
     }
+    else if (what === "enterCou") {
+        console.log("hi");
+        let courses = [];
+        localStorage.courses = JSON.stringify(courses);
+        const dbRef = ref(database, 'courses/');
+        return get(dbRef).then((snapshot) => {
+
+            if (snapshot.exists()) {
+                snapshot.forEach(childSnapshot => {
+                    courses.push(childSnapshot.val());
+                });
+                console.log(courses);
+                localStorage.courses = JSON.stringify(courses);
+                courses = JSON.parse(localStorage.courses);
+                console.log(courses[0].name);
+                enterCou();
+            } else {
+                console.log('No data');
+            }
+
+        }).catch((error) => {
+            console.error('Error getting data', error);
+        })
+    }
 }
 export function remi() {
     const doneIt = localStorage.getItem("didDel");
@@ -996,58 +1020,63 @@ export function enterCou() {
         }
         x++;
     }
-    let students = "";
-    let studentsO = "";
-    if (studentsIn.length > 0) {
-        let w = 0;
-        while (studentsIn.length > w) {
-            students = students + studentsIn[w].name + ",";
-            w++;
-        }
-        let q = 0;
-        while (studentsOut.length > q) {
-            if (studentsOut[q].schoolName === schoolName) {
-
-                studentsO = studentsO + studentsOut[q].name + ",";
+    if (good === "0") {
+        let students = "";
+        let studentsO = "";
+        if (studentsIn.length > 0) {
+            let w = 0;
+            while (studentsIn.length > w) {
+                students = students + studentsIn[w].name + ",";
+                w++;
             }
-            q++;
-        }
-    }
-    console.log(students);
-    let teacher = "none";
-    let radioTeach = document.getElementsByName("teacher");
-    let y = 0;
-    while (radioTeach.length > y) {
-        if (radioTeach[y].checked) {
-            let here2 = radioTeach[y].value.indexOf(">");
-            teacher = radioTeach[y].value.substring(0, here2);
-            break;
-        }
-        y++;
-    }
+            let q = 0;
+            while (studentsOut.length > q) {
+                if (studentsOut[q].schoolName === schoolName) {
 
-    if (good === "0" && studentsIn.length > 0 && teacher !== "none") {
-        console.log("good");
-        addCourse(courses.length + 1, nameT, teacher, students, studentsO, schoolName);
-        let c = {
-            name: nameT,
-            coTeach: teacher,
-            coStudsIn: students,
-            coStudsOut: studentsO,
-            schoolName: schoolName
+                    studentsO = studentsO + studentsOut[q].name + ",";
+                }
+                q++;
+            }
         }
-        courses.push(c);
-        let hi = [];
-        localStorage.courses = JSON.stringify(courses);
-        localStorage.studentsOut = JSON.stringify(studentsI);
-        localStorage.studentsIn = JSON.stringify(hi);
-        localStorage.couName = "";
-        localStorage.couTeach = "";
-        window.location = "admAC.html";
-    }
-    else if (good === "0") {
-        mess.textContent = 'Information missing';
-        mess.style.color = 'red';
+        console.log(students);
+        let teacher = "none";
+        let radioTeach = document.getElementsByName("teacher");
+        let y = 0;
+        while (radioTeach.length > y) {
+            if (radioTeach[y].checked) {
+                let here2 = radioTeach[y].value.indexOf(">");
+                teacher = radioTeach[y].value.substring(0, here2);
+                break;
+            }
+            y++;
+        }
+
+        if (good === "0" && studentsIn.length > 0 && teacher !== "none") {
+            console.log("good");
+            addCourse(courses.length + 1, nameT, teacher, students, studentsO, schoolName);
+            let c = {
+                name: nameT,
+                coTeach: teacher,
+                coStudsIn: students,
+                coStudsOut: studentsO,
+                schoolName: schoolName
+            }
+            courses.push(c);
+            let hi = [];
+            localStorage.courses = JSON.stringify(courses);
+            localStorage.studentsOut = JSON.stringify(studentsI);
+            localStorage.studentsIn = JSON.stringify(hi);
+            localStorage.couName = "";
+            localStorage.couTeach = "";
+            mess.textContent = 'Course Added (Refresh)';
+            mess.style.color = 'green';
+            // window.location = "admAC.html";
+        }
+        else {
+            mess.textContent = 'Information missing';
+            mess.style.color = 'red';
+        }
+
     }
 
 }
@@ -1293,6 +1322,194 @@ export function addIt() {
                 studsMake();
             }
             x++;
+        }
+    }
+}
+export function seaIt(side) {
+    let students = JSON.parse(localStorage.students);
+    let hi = [];
+    let val = localStorage.getItem("school");
+    let schools = JSON.parse(localStorage.schools);
+    let name = 'none';
+    let i = 0;
+    while (schools.length > i) {
+        if (val.includes(schools[i].name.split(' ')[0])) {
+            name = schools[i].name;
+            break;
+        }
+        i++;
+    }
+    console.log(name);
+    if (side === 'L') {
+        console.log("Left");
+        let inW = document.getElementById("whoO");
+        let studentsIn = JSON.parse(localStorage.studentsIn);
+        let here1 = 0;
+        if (inW.value === "") {
+            console.log("none");
+            hi = [];
+            localStorage.studentsOut = JSON.stringify(students);
+            localStorage.studentsIn = JSON.stringify(hi);
+            let inS = document.getElementById("studsIn");
+            inS.innerHTML = '';
+            let outS = document.getElementById("studsOut");
+            outS.innerHTML = '';
+            studsMake();
+        }
+        else {
+            let x = 0;
+            let heyyy = 0;
+            while (students.length > x) {
+                if (students[x].name === inW.value) {
+                    let w = 0;
+                    while (studentsIn.length > w) {
+                        if (studentsIn[w].name === inW.value) {
+                            here1 = 1;
+                            break;
+                        }
+                        w++;
+                    }
+                    if (here1 === 0) {
+                        hi.push(students[x]);
+                        console.log(hi);
+                        heyyy = 1;
+                        break;
+                    }
+                }
+                x++;
+            }
+            if (heyyy === 1) {
+                console.log("hii");
+                x = 0;
+                while (students.length > x) {
+                    console.log(x);
+                    if (students[x].name === inW.value) {
+                        console.log(students[x].name + "=" + inW.value);
+                    }
+                    else {
+                        let y = 0;
+                        let here = 0;
+                        while (studentsIn.length > y) {
+                            if (students[x].name === studentsIn[y].name) {
+                                here = 1;
+                            }
+                            y++;
+                        }
+                        if (here === 0) {
+                            hi.push(students[x]);
+                            console.log(hi);
+
+                        }
+                    }
+                    x++;
+                }
+                localStorage.studentsOut = JSON.stringify(hi);
+
+            }
+            else if (here1 === 1) {
+                console.log("good");
+            }
+            else {
+                hi = [];
+                localStorage.studentsOut = JSON.stringify(students);
+                localStorage.studentsIn = JSON.stringify(hi);
+                let inS = document.getElementById("studsIn");
+                inS.innerHTML = '';
+                let outS = document.getElementById("studsOut");
+                outS.innerHTML = '';
+                studsMake();
+            }
+            let inS = document.getElementById("studsIn");
+            inS.innerHTML = '';
+            let outS = document.getElementById("studsOut");
+            outS.innerHTML = '';
+            studsMake();
+        }
+    }
+    else if (side === 'R') {
+        console.log("Right");
+        let inW = document.getElementById("whoI");
+        let studentsOut = JSON.parse(localStorage.studentsOut);
+        let here1 = 0;
+
+        if (inW.value === "") {
+            console.log("none");
+            hi = [];
+            localStorage.studentsOut = JSON.stringify(students);
+            localStorage.studentsIn = JSON.stringify(hi);
+            let inS = document.getElementById("studsIn");
+            inS.innerHTML = '';
+            let outS = document.getElementById("studsOut");
+            outS.innerHTML = '';
+            studsMake();
+        }
+        else {
+            let x = 0;
+            let heyyy = 0;
+            while (students.length > x) {
+                if (students[x].name === inW.value) {
+                    let w = 0;
+                    while (studentsOut.length > w) {
+                        if (studentsOut[w].name === inW.value) {
+                            here1 = 1;
+                            break;
+                        }
+                        w++;
+                    }
+                    if (here1 === 0) {
+                        hi.push(students[x]);
+                        console.log(hi);
+                        heyyy = 1;
+                        break;
+                    }
+                }
+                x++;
+            }
+            if (heyyy === 1) {
+                console.log("hii");
+                x = 0;
+                while (students.length > x) {
+                    console.log(x);
+                    if (students[x].name === inW.value) {
+                        console.log(students[x].name + "=" + inW.value);
+                    }
+                    else {
+                        let y = 0;
+                        let here = 0;
+                        while (studentsOut.length > y) {
+                            if (students[x].name === studentsOut[y].name) {
+                                here = 1;
+                            }
+                            y++;
+                        }
+                        if (here === 0) {
+                            hi.push(students[x]);
+                            console.log(hi);
+
+                        }
+                    }
+                    x++;
+                }
+                localStorage.studentsIn = JSON.stringify(hi);
+            }
+            else if (here1 === 1) {
+                console.log("good");
+            }
+            else {
+                hi = [];
+                localStorage.studentsOut = JSON.stringify(students);
+                localStorage.studentsIn = JSON.stringify(hi);
+                let inS = document.getElementById("studsIn");
+                inS.innerHTML = '';
+                let outS = document.getElementById("studsOut");
+                outS.innerHTML = '';
+                studsMake();
+            }
+            let inS = document.getElementById("studsIn");
+            inS.innerHTML = '';
+            let outS = document.getElementById("studsOut");
+            outS.innerHTML = '';
+            studsMake();
         }
     }
 }
