@@ -5,7 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Admin</title>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js"></script>
+    <script type="module" src="allAdd.js"></script>
     <link rel="stylesheet" href="allAdd.css">
+    <link rel="icon" href="data:,">
 </head>
 
 <body id="adIn" onload="check()">
@@ -22,8 +26,19 @@
             <h2 onclick="goo('back')" id="back">&#8592 Back</h2>
         </div>
     </header>
-    <script src="allAdd.js"></script>
-    </header>
+
+    <pre id="student-info"></pre>
+    <script type="module">
+        import { addStudent, getStudent, updateStudent, deleteStudent, check, goo } from './allAdd.js';
+        window.addStudent = addStudent;
+        window.getStudent = getStudent;
+        window.updateStudent = updateStudent;
+        window.deleteStudent = deleteStudent;
+        window.goo = goo;
+        window.onload = function () {
+            check();
+        };
+    </script>
 </body>
 
 </html>

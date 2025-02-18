@@ -1,4 +1,62 @@
-function check() {
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-analytics.js";
+import { getDatabase, ref, set, get, child, update, remove, push } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCLxzuiu6toy7amlVaz6_J50BJfrk4c290",
+    authDomain: "webdevsm-bb45e.firebaseapp.com",
+    projectId: "webdevsm-bb45e",
+    storageBucket: "webdevsm-bb45e.firebasestorage.app",
+    messagingSenderId: "536404388124",
+    appId: "1:536404388124:web:118ac352e0a6e6687ab2d9",
+    measurementId: "G-C9GBXRL8PW"
+};
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const database = getDatabase(app);
+
+export function addStudent(studentId, name, stUser, stPass, schoolName) {
+    set(ref(database, 'students/' + studentId), {
+        name: name,
+        stUser: stUser,
+        stPass: stPass,
+        schoolName: schoolName
+    }).then(() => {
+        console.log('Student added successfully');
+    }).catch((error) => {
+        console.error('Error adding Student', error);
+    })
+}
+export function getStudent(studentId) {
+    const dbRef = ref(database);
+    get(child(dbRef, 'students/${studentId}')).then((snapshot) => {
+        if (snapshot.exists()) {
+            const StudentData = snapshot.val();
+            console.log('Fetched Student data:', StudentData);
+            document.getElementById('Student-info').innerText = JSON.stringify(StudentData, null, 2);
+        } else {
+            console.log('No data available');
+        }
+
+    }).catch((error) => {
+        console.error('Error fetching Student data', error);
+    });
+}
+export function updateStudent(studentId, updatedData) {
+    update(ref(database, 'students/' + studentId), updatedData).then(() => {
+        console.log('Student updated successfully');
+    }).catch((error) => {
+        console.error('Error updating Student:', error);
+    });
+}
+export function deleteStudent(studentId) {
+    remove(ref(database, 'students/' + studentId)).then(() => {
+        console.log('Student deleted successfully');
+    }).catch((error) => {
+        console.error('Error deleting Student:', error);
+    });
+}
+export function check() {
     let val = localStorage.getItem("school");
     console.log(val);
     let adIn = document.getElementById('adIn');
@@ -520,8 +578,29 @@ function check() {
         }
     }
     ologoC.style.padding = "7px 7px 10px 7px";
+    let students = [];
+    localStorage.students = JSON.stringify(students);
+    const dbRef = ref(database, 'students/');
+    return get(dbRef).then((snapshot) => {
+        if (snapshot.exists()) {
+            snapshot.forEach(childSnapshot => {
+                students.push(childSnapshot.val());
+            });
+            console.log(students);
+            localStorage.students = JSON.stringify(students);
+            localStorage.studentsOut = JSON.stringify(students);
+            let studentsIn = [];
+            localStorage.studentsIn = JSON.stringify(studentsIn);
+            students = JSON.parse(localStorage.students);
+            console.log(students[0].name);
+        } else {
+            console.log('No data');
+        }
+    }).catch((error) => {
+        console.error('Error getting data', error);
+    })
 }
-function goo(where) {
+export function goo(where) {
     if (where === "sl") {
         window.location = "adminInfo.html";
     }
@@ -532,7 +611,30 @@ function goo(where) {
         window.location = "admAT.html";
     }
     else if (where === "ac") {
-        window.location = "admAC.html";
+        let students = [];
+        localStorage.students = JSON.stringify(students);
+        const dbRef = ref(database, 'students/');
+        return get(dbRef).then((snapshot) => {
+            if (snapshot.exists()) {
+                snapshot.forEach(childSnapshot => {
+                    students.push(childSnapshot.val());
+                });
+                console.log(students);
+                localStorage.students = JSON.stringify(students);
+                localStorage.studentsOut = JSON.stringify(students);
+                localStorage.setItem("couName", "");
+                localStorage.setItem("couTeach", "");
+                let studentsIn = [];
+                localStorage.studentsIn = JSON.stringify(studentsIn);
+                students = JSON.parse(localStorage.students);
+                console.log(students[0].name);
+                window.location = "admAC.html";
+            } else {
+                console.log('No data');
+            }
+        }).catch((error) => {
+            console.error('Error getting data', error);
+        })
     }
     else if (where === "back") {
         window.location = "adminSI.html";

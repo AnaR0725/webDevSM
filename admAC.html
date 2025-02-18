@@ -60,7 +60,7 @@
         <button type="button" id="submit" onclick="enterCou()">Submit</button>
         <br>
         <div class="dropdown">
-            <button type="button" id="del" onclick="remi()">Courses</button>
+            <button type="button" id="del" onclick="doPls('remi')">Courses</button>
             <div id="myDropdown" class="dropdown-content"></div>
         </div>
         <br>
@@ -71,7 +71,7 @@
 
     <pre id="course-info"></pre>
     <script type="module">
-        import { addCourse, getCourse, updateCourse, deleteCourse, addStudent, getStudent, updateStudent, deleteStudent, addTeacher, getTeacher, updateTeacher, deleteTeacher, check, goAll, enterCou, remi, ope, upCha, deletE, goo, addIt, removeIt, thisOne } from './courAdd.js';
+        import { addCourse, getCourse, remi, updateCourse, deleteCourse, addStudent, getStudent, updateStudent, deleteStudent, addTeacher, getTeacher, updateTeacher, deleteTeacher, check, goAll, enterCou, doPls, ope, upCha, deletE, goo, addIt, studsMake, removeIt, thisOne } from './courAdd.js';
         window.addCourse = addCourse;
         window.getCourse = getCourse;
         window.updateCourse = updateCourse;
@@ -84,8 +84,9 @@
         window.getTeacher = getTeacher;
         window.updateTeacher = updateTeacher;
         window.deleteTeacher = deleteTeacher;
-        window.remi = remi;
+        window.doPls = doPls;
         window.ope = ope;
+        window.studsMake = studsMake;
         window.upCha = upCha;
         window.deletE = deletE;
         window.goAll = goAll;
@@ -94,6 +95,7 @@
         window.addIt = addIt;
         window.removeIt = removeIt;
         window.thisOne = thisOne;
+        window.remi = remi;
         window.onload = function () {
             check();
         };

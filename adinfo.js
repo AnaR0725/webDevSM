@@ -1144,7 +1144,30 @@ export function goo(where) {
         window.location = "admAT.html";
     }
     else if (where === "ac") {
-        window.location = "admAC.html";
+        let students = [];
+        localStorage.students = JSON.stringify(students);
+        const dbRef = ref(database, 'students/');
+        return get(dbRef).then((snapshot) => {
+            if (snapshot.exists()) {
+                snapshot.forEach(childSnapshot => {
+                    students.push(childSnapshot.val());
+                });
+                console.log(students);
+                localStorage.students = JSON.stringify(students);
+                localStorage.studentsOut = JSON.stringify(students);
+                localStorage.setItem("couName", "");
+                localStorage.setItem("couTeach", "");
+                let studentsIn = [];
+                localStorage.studentsIn = JSON.stringify(studentsIn);
+                students = JSON.parse(localStorage.students);
+                console.log(students[0].name);
+                window.location = "admAC.html";
+            } else {
+                console.log('No data');
+            }
+        }).catch((error) => {
+            console.error('Error getting data', error);
+        })
     }
     else if (where === "back") {
         window.location = "adminSI.html";
