@@ -978,7 +978,6 @@ export function enterCou() {
     let studentsI = JSON.parse(localStorage.students);
     let studentsIn = JSON.parse(localStorage.studentsIn);
     let studentsOut = JSON.parse(localStorage.studentsOut);
-    console.log(studentsIn);
     let schoolName = val.substring(0, val.length - 1);
     let courses = JSON.parse(localStorage.courses);
     console.log(courses);
@@ -994,10 +993,6 @@ export function enterCou() {
             console.log("taken");
             good = "1";
             break;
-        }
-        else {
-            console.log(nameT + "!=" + courses[x].name);
-            console.log(courses[x].schoolName + "!=" + schoolName);
         }
         x++;
     }
