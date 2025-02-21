@@ -15,9 +15,10 @@ const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const database = getDatabase(app);
 
-export function addStudent(studentId, name, stUser, stPass, schoolName) {
+export function addStudent(studentId, name, periods, stUser, stPass, schoolName) {
     set(ref(database, 'students/' + studentId), {
         name: name,
+        periods: periods,
         stUser: stUser,
         stPass: stPass,
         schoolName: schoolName

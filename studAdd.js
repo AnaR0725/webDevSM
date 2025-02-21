@@ -15,9 +15,10 @@ const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const database = getDatabase(app);
 
-export function addStudent(studentId, name, stUser, stPass, schoolName) {
+export function addStudent(studentId, name, periods, stUser, stPass, schoolName) {
     set(ref(database, 'students/' + studentId), {
         name: name,
+        periods: periods,
         stUser: stUser,
         stPass: stPass,
         schoolName: schoolName
@@ -98,7 +99,7 @@ export function enterStu() {
             if (passT.length >= 8 && passT.includes('-') && letters.test(passT) && numbers.test(passT)) {
                 mess.textContent = 'Password good';
                 mess.style.color = 'green';
-                addStudent(students.length + 1, nameT, userT, passT, schoolName);
+                addStudent(students.length + 1, nameT, "", userT, passT, schoolName);
                 window.location = "admAS.html";
             }
             else {
@@ -760,7 +761,7 @@ export function deletE(sn) {
             let b = 0;
             while (studentsss.length > b) {
                 console.log(studentsss[b].name);
-                addStudent(b + 1, studentsss[b].name, studentsss[b].stUser, studentsss[b].stPass, studentsss[b].schoolName);
+                addStudent(b + 1, studentsss[b].name, studentsss[b].periods, studentsss[b].stUser, studentsss[b].stPass, studentsss[b].schoolName);
                 b++;
             }
             window.location = "admAS.html";

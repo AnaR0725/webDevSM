@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Schedule</title>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js"></script>
+    <script type="module" src="studSch.js"></script>
+    <link rel="stylesheet" href="stuSch.css">
+    <link rel="icon" href="data:,">
+</head>
+
+<body id="bod" onload="check()">
+    <header id="heading">
+        <img src="" alt="" id="logoC">
+        <h1 id="head"></h1>
+
+        <div>
+            <h2 onclick="goo('sch')" id="sch">Schedule</h2>
+            <h2 onclick="goo('back')" id="back">&#8592 Back</h2>
+        </div>
+    </header>
+    <div id="sch">
+        <h2>Schedual Here</h2>
+    </div>
+    <p id="message"></p>
+
+    <pre id="Student-Schedule"></pre>
+    <script type="module">
+        import { addStudent, getStudent, updateStudent, deleteStudent, check, goo } from './studSch.js';
+        window.addStudent = addStudent;
+        window.getStudent = getStudent;
+        window.updateStudent = updateStudent;
+        window.deleteStudent = deleteStudent;
+        window.goo = goo;
+        window.onload = function () {
+            check();
+        };
+    </script>
+</body>
+
+</html>

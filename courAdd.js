@@ -15,9 +15,10 @@ const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const database = getDatabase(app);
 
-export function addCourse(courseId, name, coTeach, coStudsIn, coStudsOut, schoolName) {
+export function addCourse(courseId, name, period, coTeach, coStudsIn, coStudsOut, schoolName) {
     set(ref(database, 'courses/' + courseId), {
         name: name,
+        period: period,
         coTeach: coTeach,
         coStudsIn: coStudsIn,
         coStudsOut: coStudsOut,
@@ -57,9 +58,10 @@ export function deleteCourse(courseId) {
         console.error('Error deleting Course:', error);
     });
 }
-export function addStudent(studentId, name, stUser, stPass, schoolName) {
+export function addStudent(studentId, name, periods, stUser, stPass, schoolName) {
     set(ref(database, 'students/' + studentId), {
         name: name,
+        periods: periods,
         stUser: stUser,
         stPass: stPass,
         schoolName: schoolName
@@ -98,10 +100,10 @@ export function deleteStudent(studentId) {
         console.error('Error deleting Student:', error);
     });
 }
-export function addTeacher(teacherId, name, teUser, tePass, schoolName) {
+export function addTeacher(teacherId, name, periods, teUser, tePass, schoolName) {
     set(ref(database, 'teachers/' + teacherId), {
-        // teacherId: teacherId,
         name: name,
+        periods: periods,
         teUser: teUser,
         tePass: tePass,
         schoolName: schoolName
@@ -806,6 +808,7 @@ export function doPls(what) {
                 remi();
             } else {
                 console.log('No data');
+                remi();
             }
 
         }).catch((error) => {
@@ -827,9 +830,60 @@ export function doPls(what) {
                 localStorage.courses = JSON.stringify(courses);
                 courses = JSON.parse(localStorage.courses);
                 console.log(courses[0].name);
+                doPls('teDone');
+            } else {
+                console.log('No data');
+                doPls('teDone');
+            }
+
+        }).catch((error) => {
+            console.error('Error getting data', error);
+        })
+    }
+    else if (what === "teDone") {
+        console.log("hi");
+        let teachers = [];
+        localStorage.teachers = JSON.stringify(teachers);
+        const dbRef = ref(database, 'teachers/');
+        return get(dbRef).then((snapshot) => {
+
+            if (snapshot.exists()) {
+                snapshot.forEach(childSnapshot => {
+                    teachers.push(childSnapshot.val());
+                });
+                console.log(teachers);
+                localStorage.teachers = JSON.stringify(teachers);
+                teachers = JSON.parse(localStorage.teachers);
+                console.log(teachers[0].name);
+                doPls('stDone');
+            } else {
+                console.log('No data');
+                doPls('stDone');
+            }
+
+        }).catch((error) => {
+            console.error('Error getting data', error);
+        })
+    }
+    else if (what === "stDone") {
+        console.log("hi");
+        let students = [];
+        localStorage.students = JSON.stringify(students);
+        const dbRef = ref(database, 'students/');
+        return get(dbRef).then((snapshot) => {
+
+            if (snapshot.exists()) {
+                snapshot.forEach(childSnapshot => {
+                    students.push(childSnapshot.val());
+                });
+                console.log(students);
+                localStorage.students = JSON.stringify(students);
+                students = JSON.parse(localStorage.students);
+                console.log(students[0].name);
                 enterCou();
             } else {
                 console.log('No data');
+                enterCou();
             }
 
         }).catch((error) => {
@@ -1004,6 +1058,7 @@ export function enterCou() {
     let studentsOut = JSON.parse(localStorage.studentsOut);
     let schoolName = val.substring(0, val.length - 1);
     let courses = JSON.parse(localStorage.courses);
+    let teachers = JSON.parse(localStorage.teachers);
     console.log(courses);
     const mess = document.getElementById("message");
     const nameT = document.getElementById("nameT").value;
@@ -1021,41 +1076,90 @@ export function enterCou() {
         x++;
     }
     if (good === "0") {
+        let period = "none";
+        let radioPeriod = document.getElementsByName("period");
+        let w = 0;
+        while (radioPeriod.length > w) {
+            if (radioPeriod[w].checked) {
+                period = radioPeriod[w].value;
+                console.log(period);
+                break;
+            }
+            w++;
+        }
+        let welp = 0;
+        let teacher = "none";
+        let radioTeach = document.getElementsByName("teacher");
+        let y = 0;
+        let o = 0;
+        console.log(teachers[1].name);
+        while (radioTeach.length > y) {
+            if (radioTeach[y].checked) {
+                let here2 = radioTeach[y].value.indexOf(">");
+                teacher = radioTeach[y].value.substring(0, here2);
+                o = 0;
+                while (teachers.length > o) {
+                    console.log(teachers[o].periods);
+                    if (teachers[o].name === teacher) {
+                        console.log(teachers[o].periods);
+                        if (teachers[o].periods.includes(period)) {
+                            welp = 1;
+                            break;
+                        }
+                        else {
+                            updateTeacher(o + 1, { name: teachers[o].name, periods: teachers[o].periods + period, teUser: teachers[o].teUser, tePass: teachers[o].tePass, schoolName: teachers[o].schoolName });
+                            break;
+                        }
+                        console.log(teachers[o].name);
+                        console.log(teachers[o].periods + " and " + period);
+                    }
+                    o++;
+                }
+                break;
+            }
+            y++;
+        }
+        let nope = 0;
+        let s = 0;
         let students = "";
         let studentsO = "";
         if (studentsIn.length > 0) {
             let w = 0;
             while (studentsIn.length > w) {
-                students = students + studentsIn[w].name + ",";
+                while (studentsI.length > s) {
+                    if (studentsI[s].name === studentsIn[w].name) {
+                        if (studentsI[s].periods.includes(period)) {
+                            nope = 1;
+                            break;
+                        }
+                        else {
+                            students = students + studentsIn[w].name + ",";
+                            updateStudent(s + 1, { name: studentsI[s].name, periods: studentsI[s].periods + period, stUser: studentsI[s].stUser, stPass: studentsI[s].stPass, schoolName: studentsI[s].schoolName });
+                            break;
+                        }
+                        console.log(studentsI[s].periods + " and " + period);
+                    }
+                    s++;
+                }
+                s = 0;
                 w++;
             }
             let q = 0;
             while (studentsOut.length > q) {
                 if (studentsOut[q].schoolName === schoolName) {
-
                     studentsO = studentsO + studentsOut[q].name + ",";
                 }
                 q++;
             }
         }
         console.log(students);
-        let teacher = "none";
-        let radioTeach = document.getElementsByName("teacher");
-        let y = 0;
-        while (radioTeach.length > y) {
-            if (radioTeach[y].checked) {
-                let here2 = radioTeach[y].value.indexOf(">");
-                teacher = radioTeach[y].value.substring(0, here2);
-                break;
-            }
-            y++;
-        }
 
-        if (good === "0" && studentsIn.length > 0 && teacher !== "none") {
+        if (welp === 0 && nope === 0 && good === "0" && studentsIn.length > 0 && teacher !== "none") {
             console.log("good");
-            addCourse(courses.length + 1, nameT, teacher, students, studentsO, schoolName);
+            addCourse(courses.length + 1, nameT, period, teacher, students, studentsO, schoolName);
             let c = {
                 name: nameT,
+                period: period,
                 coTeach: teacher,
                 coStudsIn: students,
                 coStudsOut: studentsO,
@@ -1070,7 +1174,16 @@ export function enterCou() {
             localStorage.couTeach = "";
             mess.textContent = 'Course Added (Refresh)';
             mess.style.color = 'green';
-            // window.location = "admAC.html";
+        }
+        else if (nope === 1) {
+            console.log("nope");
+            mess.textContent = 'One of these students already has a ' + period + ' period';
+            mess.style.color = 'red';
+        }
+        else if (welp === 1) {
+            console.log("welp");
+            mess.textContent = 'This teacher already has a ' + period + ' period';
+            mess.style.color = 'red';
         }
         else {
             mess.textContent = 'Information missing';

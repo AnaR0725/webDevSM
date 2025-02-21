@@ -15,10 +15,10 @@ const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const database = getDatabase(app);
 
-export function addTeacher(teacherId, name, teUser, tePass, schoolName) {
+export function addTeacher(teacherId, name, periods, teUser, tePass, schoolName) {
     set(ref(database, 'teachers/' + teacherId), {
-        // teacherId: teacherId,
         name: name,
+        periods: periods,
         teUser: teUser,
         tePass: tePass,
         schoolName: schoolName
@@ -99,7 +99,7 @@ export function enterTea() {
             if (passT.length >= 8 && passT.includes('-') && letters.test(passT) && numbers.test(passT)) {
                 mess.textContent = 'Password good';
                 mess.style.color = 'green';
-                addTeacher(teachers.length + 1, nameT, userT, passT, schoolName);
+                addTeacher(teachers.length + 1, nameT, "", userT, passT, schoolName);
                 window.location = "admAT.html";
             }
             else {
@@ -761,7 +761,7 @@ export function deletE(tn) {
             let b = 0;
             while (teachersss.length > b) {
                 console.log(teachersss[b].name);
-                addTeacher(b + 1, teachersss[b].name, teachersss[b].teUser, teachersss[b].tePass, teachersss[b].schoolName);
+                addTeacher(b + 1, teachersss[b].name, teachersss[b].periods, teachersss[b].teUser, teachersss[b].tePass, teachersss[b].schoolName);
                 b++;
             }
             window.location = "admAT.html";

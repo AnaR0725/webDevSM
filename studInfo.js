@@ -104,20 +104,11 @@ export function check() {
     }
 
     const back = document.getElementById('back');
+    const sch = document.getElementById('sch');
     back.style.margin = "25px 7px 10px 7px";
+    sch.style.margin = "25px 7px 10px 7px";
 
-    if (cT === 'red2') {
-        back.style.backgroundColor = '#c92727';
-    }
-    else if (cT === 'yellow2') {
-        back.style.backgroundColor = '#ffa500';
-    }
-    else if (cT === 'green2') {
-        back.style.backgroundColor = '#6b8e23';
-    }
-    else if (cT === 'blue2') {
-        back.style.backgroundColor = '#191970';
-    }
+
     const ologoC = document.getElementById('logoC');
     if (lo === "treeLogo") {
         if (cO === 'red') {
@@ -570,4 +561,33 @@ export function check() {
         }
     }
     ologoC.style.padding = "7px 7px 10px 7px";
+    let students = [];
+    localStorage.students = JSON.stringify(students);
+    const dbRef = ref(database, 'students/');
+    return get(dbRef).then((snapshot) => {
+        if (snapshot.exists()) {
+            snapshot.forEach(childSnapshot => {
+                students.push(childSnapshot.val());
+            });
+            console.log(students);
+            localStorage.students = JSON.stringify(students);
+            localStorage.studentsOut = JSON.stringify(students);
+            let studentsIn = [];
+            localStorage.studentsIn = JSON.stringify(studentsIn);
+            students = JSON.parse(localStorage.students);
+            console.log(students[0].name);
+        } else {
+            console.log('No data');
+        }
+    }).catch((error) => {
+        console.error('Error getting data', error);
+    })
+}
+export function goo(where) {
+    if (where === "sch") {
+        window.location = "stuSchedule.html";
+    }
+    else if (where === "back") {
+        window.location = "studentSI.html";
+    }
 }
