@@ -105,8 +105,8 @@ export function check() {
 
     const back = document.getElementById('back');
     const sch = document.getElementById('sch');
-    back.style.margin = "25px 7px 10px 7px";
-    sch.style.margin = "25px 7px 10px 7px";
+    back.style.margin = "13px 5px 10px 30px";
+    sch.style.margin = "13px 5px 10px 30px";
 
 
     const ologoC = document.getElementById('logoC');
@@ -585,9 +585,34 @@ export function check() {
 }
 export function goo(where) {
     if (where === "sch") {
-        window.location = "stuSchedule.html";
+        console.log("hi");
+        let courses = [];
+        localStorage.courses = JSON.stringify(courses);
+        const dbRef = ref(database, 'courses/');
+        return get(dbRef).then((snapshot) => {
+
+            if (snapshot.exists()) {
+                snapshot.forEach(childSnapshot => {
+                    courses.push(childSnapshot.val());
+                });
+                console.log(courses);
+                localStorage.courses = JSON.stringify(courses);
+                courses = JSON.parse(localStorage.courses);
+                console.log(courses[0].name);
+                window.location = "stuSchedule.html";
+            } else {
+                console.log('No data');
+                window.location = "stuSchedule.html";
+            }
+
+        }).catch((error) => {
+            console.error('Error getting data', error);
+        })
     }
     else if (where === "back") {
         window.location = "studentSI.html";
+    }
+    else if (where === "head") {
+        window.location = "studentInfo.html";
     }
 }

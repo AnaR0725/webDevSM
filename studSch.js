@@ -105,8 +105,9 @@ export function check() {
 
     const back = document.getElementById('back');
     const sch = document.getElementById('sch');
-    back.style.margin = "25px 7px 10px 7px";
-    sch.style.margin = "25px 7px 10px 7px";
+    //top right bottom left
+    back.style.margin = "13px 5px 10px 30px";
+    sch.style.margin = "13px 5px 10px 30px";
 
 
     const ologoC = document.getElementById('logoC');
@@ -561,33 +562,155 @@ export function check() {
         }
     }
     ologoC.style.padding = "7px 7px 10px 7px";
-    let students = [];
-    localStorage.students = JSON.stringify(students);
-    const dbRef = ref(database, 'students/');
-    return get(dbRef).then((snapshot) => {
-        if (snapshot.exists()) {
-            snapshot.forEach(childSnapshot => {
-                students.push(childSnapshot.val());
-            });
-            console.log(students);
-            localStorage.students = JSON.stringify(students);
-            localStorage.studentsOut = JSON.stringify(students);
-            let studentsIn = [];
-            localStorage.studentsIn = JSON.stringify(studentsIn);
-            students = JSON.parse(localStorage.students);
-            console.log(students[0].name);
-        } else {
-            console.log('No data');
+    let students = JSON.parse(localStorage.students);
+    let courses = JSON.parse(localStorage.courses);
+    let x = 0;
+    while (courses.length > x) {
+        if (courses[x].period === "1") {
+            console.log(courses[x].name)
+            if (courses[x].coStudsIn.includes(student)) {
+                const th1 = document.createElement('th');
+                const th2 = document.createElement('th');
+                let nameC = courses[x].name;
+                let teaC = courses[x].coTeach;
+                th1.className = 's';
+                th1.innerHTML = ` 
+                <th name="f">${nameC}<th>
+                `;
+                th2.className = 's';
+                th2.innerHTML = ` 
+                <th name="f">${teaC}<th>
+                `;
+                document.getElementById('first').appendChild(th1);
+                document.getElementById('first').appendChild(th2);
+            }
         }
-    }).catch((error) => {
-        console.error('Error getting data', error);
-    })
+        else if (courses[x].period === "2") {
+            console.log(courses[x].name)
+            if (courses[x].coStudsIn.includes(student)) {
+                const th1 = document.createElement('th');
+                const th2 = document.createElement('th');
+                let nameC = courses[x].name;
+                let teaC = courses[x].coTeach;
+                th1.className = 's';
+                th1.innerHTML = ` 
+                <th name="f">${nameC}<th>
+                `;
+                th2.className = 's';
+                th2.innerHTML = ` 
+                <th name="f">${teaC}<th>
+                `;
+                document.getElementById('second').appendChild(th1);
+                document.getElementById('second').appendChild(th2);
+            }
+        }
+        else if (courses[x].period === "3") {
+            console.log(courses[x].name)
+            if (courses[x].coStudsIn.includes(student)) {
+                const th1 = document.createElement('th');
+                const th2 = document.createElement('th');
+                let nameC = courses[x].name;
+                let teaC = courses[x].coTeach;
+                th1.className = 's';
+                th1.innerHTML = ` 
+                <th name="f">${nameC}<th>
+                `;
+                th2.className = 's';
+                th2.innerHTML = ` 
+                <th name="f">${teaC}<th>
+                `;
+                document.getElementById('third').appendChild(th1);
+                document.getElementById('third').appendChild(th2);
+            }
+        }
+        else if (courses[x].period === "4") {
+            console.log(courses[x].name)
+            if (courses[x].coStudsIn.includes(student)) {
+                const th1 = document.createElement('th');
+                const th2 = document.createElement('th');
+                let nameC = courses[x].name;
+                let teaC = courses[x].coTeach;
+                th1.className = 's';
+                th1.innerHTML = ` 
+                <th name="f">${nameC}<th>
+                `;
+                th2.className = 's';
+                th2.innerHTML = ` 
+                <th name="f">${teaC}<th>
+                `;
+                document.getElementById('forth').appendChild(th1);
+                document.getElementById('forth').appendChild(th2);
+            }
+        }
+        else if (courses[x].period === "5") {
+            console.log(courses[x].name)
+            if (courses[x].coStudsIn.includes(student)) {
+                const th1 = document.createElement('th');
+                const th2 = document.createElement('th');
+                let nameC = courses[x].name;
+                let teaC = courses[x].coTeach;
+                th1.className = 's';
+                th1.innerHTML = ` 
+                <th name="f">${nameC}<th>
+                `;
+                th2.className = 's';
+                th2.innerHTML = ` 
+                <th name="f">${teaC}<th>
+                `;
+                document.getElementById('fifth').appendChild(th1);
+                document.getElementById('fifth').appendChild(th2);
+            }
+        }
+        else if (courses[x].period === "6") {
+            console.log(courses[x].name)
+            if (courses[x].coStudsIn.includes(student)) {
+                const th1 = document.createElement('th');
+                const th2 = document.createElement('th');
+                let nameC = courses[x].name;
+                let teaC = courses[x].coTeach;
+                th1.className = 's';
+                th1.innerHTML = ` 
+                <th name="f">${nameC}<th>
+                `;
+                th2.className = 's';
+                th2.innerHTML = ` 
+                <th name="f">${teaC}<th>
+                `;
+                document.getElementById('sixth').appendChild(th1);
+                document.getElementById('sixth').appendChild(th2);
+            }
+        }
+        else if (courses[x].period === "7") {
+            console.log(courses[x].name)
+            if (courses[x].coStudsIn.includes(student)) {
+                const th1 = document.createElement('th');
+                const th2 = document.createElement('th');
+                let nameC = courses[x].name;
+                let teaC = courses[x].coTeach;
+                th1.className = 's';
+                th1.innerHTML = ` 
+                <th name="f">${nameC}<th>
+                `;
+                th2.className = 's';
+                th2.innerHTML = ` 
+                <th name="f">${teaC}<th>
+                `;
+                document.getElementById('seventh').appendChild(th1);
+                document.getElementById('seventh').appendChild(th2);
+            }
+        }
+        x++;
+    }
 }
+
 export function goo(where) {
     if (where === "sch") {
         window.location = "stuSchedule.html";
     }
     else if (where === "back") {
         window.location = "studentSI.html";
+    }
+    else if (where === "head") {
+        window.location = "studentInfo.html";
     }
 }
