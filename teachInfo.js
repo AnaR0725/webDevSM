@@ -104,20 +104,9 @@ export function check() {
     }
 
     const back = document.getElementById('back');
-    back.style.margin = "25px 7px 10px 7px";
-
-    if (cT === 'red2') {
-        back.style.backgroundColor = '#c92727';
-    }
-    else if (cT === 'yellow2') {
-        back.style.backgroundColor = '#ffa500';
-    }
-    else if (cT === 'green2') {
-        back.style.backgroundColor = '#6b8e23';
-    }
-    else if (cT === 'blue2') {
-        back.style.backgroundColor = '#191970';
-    }
+    const sch = document.getElementById('sch');
+    back.style.margin = "13px 5px 10px 30px";
+    sch.style.margin = "13px 5px 10px 30px";
     const ologoC = document.getElementById('logoC');
     if (lo === "treeLogo") {
         if (cO === 'red') {
@@ -570,4 +559,58 @@ export function check() {
         }
     }
     ologoC.style.padding = "7px 7px 10px 7px";
+    let teachers = [];
+    localStorage.teachers = JSON.stringify(teachers);
+    const dbRef = ref(database, 'teachers/');
+    return get(dbRef).then((snapshot) => {
+        if (snapshot.exists()) {
+            snapshot.forEach(childSnapshot => {
+                teachers.push(childSnapshot.val());
+            });
+            console.log(teachers);
+            localStorage.teachers = JSON.stringify(teachers);
+            localStorage.teachersOut = JSON.stringify(teachers);
+            let teachersIn = [];
+            localStorage.teachersIn = JSON.stringify(teachersIn);
+            teachers = JSON.parse(localStorage.teachers);
+            console.log(teachers[0].name);
+        } else {
+            console.log('No data');
+        }
+    }).catch((error) => {
+        console.error('Error getting data', error);
+    })
+}
+export function goo(where) {
+    if (where === "sch") {
+        console.log("hi");
+        let courses = [];
+        localStorage.courses = JSON.stringify(courses);
+        const dbRef = ref(database, 'courses/');
+        return get(dbRef).then((snapshot) => {
+
+            if (snapshot.exists()) {
+                snapshot.forEach(childSnapshot => {
+                    courses.push(childSnapshot.val());
+                });
+                console.log(courses);
+                localStorage.courses = JSON.stringify(courses);
+                courses = JSON.parse(localStorage.courses);
+                console.log(courses[0].name);
+                window.location = "teaSchedule.html";
+            } else {
+                console.log('No data');
+                window.location = "teaSchedule.html";
+            }
+
+        }).catch((error) => {
+            console.error('Error getting data', error);
+        })
+    }
+    else if (where === "back") {
+        window.location = "teacherSI.html";
+    }
+    else if (where === "head") {
+        window.location = "teacherInfo.html";
+    }
 }

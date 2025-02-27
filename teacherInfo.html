@@ -15,21 +15,23 @@
 <body id="bod" onload="check()">
     <header id="heading">
         <img src="" alt="" id="logoC">
-        <h1 id="head"></h1>
+        <h1 id="head" onclick="goo('head')"></h1>
 
-        <form action="teacherSI.html" autocomplete="on">
-            <button id="back" type="submit">&#8592 Back</button>
-        </form>
+        <div>
+            <h2 onclick="goo('sch')" id="sch">Schedule</h2>
+            <h2 onclick="goo('back')" id="back">&#8592 Back</h2>
+        </div>
     </header>
     <p id="message"></p>
 
     <pre id="teacher-info"></pre>
     <script type="module">
-        import { addTeacher, getTeacher, updateTeacher, deleteTeacher, check } from './teachInfo.js';
+        import { addTeacher, getTeacher, updateTeacher, deleteTeacher, check, goo } from './teachInfo.js';
         window.addTeacher = addTeacher;
         window.getTeacher = getTeacher;
         window.updateTeacher = updateTeacher;
         window.deleteTeacher = deleteTeacher;
+        window.goo = goo;
         window.onload = function () {
             check();
         };
